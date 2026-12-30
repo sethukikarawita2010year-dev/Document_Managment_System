@@ -785,15 +785,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label for="new-folder-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Folder name</label>
           <input id="new-folder-name" type="text" value="Untitled Folder" placeholder="Enter folder name..." class="w-full rounded-DEFAULT border border-light-primary bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
         </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <label for="new-folder-parent" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Location</label>
-          <select id="new-folder-parent" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
-            <option value="Shared Team Drive" selected>Shared Team Drive (Top level)</option>
-            <option value="Client Deliverables">Client Deliverables</option>
-            <option value="Q4 Finance Audits">Q4 Finance Audits</option>
-            <option value="HR Onboarding">HR Onboarding</option>
-            <option value="Engineering Specs">Engineering Specs</option>
-          </select>
+        <div class="flex flex-col gap-gutter-xs min-h-0">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Location</span>
+            <span id="new-folder-location-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Shared Team Drive</span>
+          </div>
+          <input type="hidden" id="new-folder-parent" value="Shared Team Drive">
+          <div id="new-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden" style="max-height:220px;">
+            <button type="button" data-new-folder="Shared Team Drive" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container text-left cursor-pointer">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Shared Team Drive</span></span>
+              <span class="new-folder-check-icon material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </button>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-new-folder-toggle="new-sub-client-deliverables" aria-expanded="true" aria-label="Toggle Client Deliverables subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
+                <button type="button" data-new-folder="Client Deliverables" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Client Deliverables</span></span></button>
+              </div>
+              <div id="new-sub-client-deliverables" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-0.5">
+                <button type="button" data-new-folder="Client Deliverables / 2026 Proposals" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">2026 Proposals</span></span></button>
+                <button type="button" data-new-folder="Client Deliverables / Signed Contracts" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Signed Contracts</span></span></button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-new-folder-toggle="new-sub-finance" aria-expanded="true" aria-label="Toggle Q4 Finance Audits subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
+                <button type="button" data-new-folder="Q4 Finance Audits" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Q4 Finance Audits</span></span></button>
+              </div>
+              <div id="new-sub-finance" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-0.5">
+                <button type="button" data-new-folder="Q4 Finance Audits / Vendor Invoices" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Vendor Invoices</span></span></button>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="HR Onboarding has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button>
+              <button type="button" data-new-folder="HR Onboarding" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">HR Onboarding</span></span></button>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Engineering Specs has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button>
+              <button type="button" data-new-folder="Engineering Specs" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Engineering Specs</span></span></button>
+            </div>
+          </div>
         </div>
       </form>
       <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
@@ -1022,7 +1052,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       bindToggleButtons('[data-toggle-subfolders]');
       bindToggleButtons('[data-move-toggle]');
 
-      function bindFolderSelection(btnSelector, checkClass) {
+      function bindFolderSelection(btnSelector, checkClass, onSelect) {
         var btns = document.querySelectorAll(btnSelector);
         btns.forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -1043,11 +1073,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             check.setAttribute('aria-hidden', 'true');
             check.textContent = 'check';
             btn.appendChild(check);
+            if (onSelect) onSelect(btn);
           });
         });
       }
       bindFolderSelection('.standalone-folder-btn', 'folder-check-icon');
       bindFolderSelection('.move-folder-btn', 'move-check-icon');
+      bindFolderSelection('.new-folder-btn', 'new-folder-check-icon', function (btn) {
+        var value = btn.getAttribute('data-new-folder') || '';
+        var hidden = document.getElementById('new-folder-parent');
+        var label = document.getElementById('new-folder-location-label');
+        if (hidden) hidden.value = value;
+        if (label) label.textContent = value || 'Shared Team Drive';
+      });
+
+      document.querySelectorAll('[data-new-folder-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-new-folder-toggle');
+          var subList = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!subList) return;
+          var isHidden = subList.hidden;
+          subList.hidden = !isHidden;
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (icon) icon.textContent = isHidden ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
+        });
+      });
 
       function positionFrameLeftOfTrigger(frameEl, triggerEl) {
         var rect = triggerEl.getBoundingClientRect();
@@ -1164,6 +1215,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (nameInput) nameInput.value = 'Untitled Folder';
         var parentSel = document.getElementById('new-folder-parent');
         if (parentSel) parentSel.value = 'Shared Team Drive';
+        var label = document.getElementById('new-folder-location-label');
+        if (label) label.textContent = 'Shared Team Drive';
+        var btns = document.querySelectorAll('.new-folder-btn');
+        btns.forEach(function (b) {
+          b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+          b.classList.add('text-light-on-surface');
+          var existingCheck = b.querySelector('.new-folder-check-icon');
+          if (existingCheck) existingCheck.remove();
+          var icon = b.querySelector('.material-symbols-outlined');
+          if (icon) icon.classList.add('text-light-on-surface-variant');
+        });
+        var top = document.querySelector('.new-folder-btn[data-new-folder="Shared Team Drive"]');
+        if (top) {
+          top.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+          top.classList.remove('text-light-on-surface');
+          var topIcon = top.querySelector('.material-symbols-outlined');
+          if (topIcon) topIcon.classList.remove('text-light-on-surface-variant');
+          var check = document.createElement('span');
+          check.className = 'new-folder-check-icon material-symbols-outlined text-[18px]';
+          check.setAttribute('aria-hidden', 'true');
+          check.textContent = 'check';
+          top.appendChild(check);
+        }
       }
       function openNewFolder() {
         if (!newFolderOverlay || !newFolderFrame) return;
