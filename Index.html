@@ -265,14 +265,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Pill-shaped Drive Filter Chips (Type & People) -->
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg">Type</span>
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_drop_down</span>
-              </button>
-              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg">People</span>
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_drop_down</span>
-              </button>
+              <div class="relative">
+                <button id="type-filter-btn" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                  <span id="type-filter-label" data-design-text-token="label-lg" class="font-label text-label-lg">All Types</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_drop_down</span>
+                </button>
+                <div id="type-filter-menu" hidden role="listbox" aria-label="Filter by type" class="absolute left-0 top-full mt-gutter-xs z-40 w-52 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-xs flex flex-col gap-0.5">
+                  <button type="button" data-type-filter="All Types" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">All Types</button>
+                  <button type="button" data-type-filter="Word Documents" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Word Documents</button>
+                  <button type="button" data-type-filter="PDF's" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">PDF's</button>
+                  <button type="button" data-type-filter="Photos" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Photos</button>
+                  <button type="button" data-type-filter="Videos" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Videos</button>
+                </div>
+              </div>
+              <div class="relative">
+                <button id="people-filter-btn" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                  <span id="people-filter-label" data-design-text-token="label-lg" class="font-label text-label-lg">All People</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_drop_down</span>
+                </button>
+                <div id="people-filter-menu" hidden role="listbox" aria-label="Filter by people" class="absolute left-0 top-full mt-gutter-xs z-40 w-56 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-xs flex flex-col">
+                  <button type="button" data-person-filter="All People" class="people-filter-option shrink-0 text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">All People</button>
+                  <div id="people-filter-list" class="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden border-t border-light-outline-variant mt-gutter-xs pt-gutter-xs" style="max-height:172px;">
+                    <button type="button" data-person-filter="Maya Lin" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Maya Lin</button>
+                    <button type="button" data-person-filter="Daniel Park" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Daniel Park</button>
+                    <button type="button" data-person-filter="Elena Vance" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Elena Vance</button>
+                    <button type="button" data-person-filter="Priya Nair" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Priya Nair</button>
+                    <button type="button" data-person-filter="Alex Rivera" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Alex Rivera</button>
+                    <button type="button" data-person-filter="Samir Patel" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Samir Patel</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -612,7 +634,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="flex items-center gap-1.5 pl-11 py-0.5">
             <span class="inline-block w-2.5 h-3 border-l border-b border-light-primary rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
-            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container">
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
               <span class="material-symbols-outlined text-[15px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
               <span data-design-text-token="label-md" class="font-label text-label-md">Q4</span>
             </div>
@@ -622,7 +644,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
         <button id="action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span class="material-symbols-outlined text-[14.58px]" aria-hidden="true">person_add</span>
           <span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span>
         </button>
       </footer>
@@ -923,7 +945,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       animation: uploadFrameOpen 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
     }
     #upload-frame.upload-frame-closing {
-      transform-origin: bottom center;
+      transform-origin: top center;
       animation: uploadFrameClose 180ms cubic-bezier(0.3, 0, 1, 1) forwards;
     }
     .pop-frame-opening {
@@ -931,7 +953,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       animation: uploadFrameOpen 180ms cubic-bezier(0.2, 0, 0, 1) forwards;
     }
     .pop-frame-closing {
-      transform-origin: bottom center;
+      transform-origin: top center;
       animation: uploadFrameClose 150ms cubic-bezier(0.3, 0, 1, 1) forwards;
     }
   </style>
@@ -967,6 +989,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var backdrop = document.getElementById('upload-backdrop');
 
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function btnExpanded(btn) { return btn.getAttribute('aria-expanded') === 'true'; }
+
+      function verticalReveal(el, isOpen, onDone) {
+        if (!el) { if (onDone) onDone(); return; }
+        if (el._vrAnim) el._vrAnim.cancel();
+        if (reduceMotion) {
+          el.hidden = !isOpen;
+          if (onDone) onDone();
+          return;
+        }
+        if (isOpen) el.hidden = false;
+        el.style.transformOrigin = 'top center';
+        var anim = el.animate([
+          { transform: 'scaleY(' + (isOpen ? 0 : 1) + ')', opacity: isOpen ? 0 : 1 },
+          { transform: 'scaleY(' + (isOpen ? 1 : 0) + ')', opacity: isOpen ? 1 : 0 }
+        ], { duration: isOpen ? 200 : 150, easing: isOpen ? 'cubic-bezier(0.2, 0, 0, 1)' : 'cubic-bezier(0.3, 0, 1, 1)', fill: 'both' });
+        el._vrAnim = anim;
+        anim.onfinish = function () {
+          anim.cancel();
+          el.style.transformOrigin = '';
+          if (!isOpen) el.hidden = true;
+          el._vrAnim = null;
+          if (onDone) onDone();
+        };
+      }
 
       function animateContainerTransform(frameEl, triggerEl, overlayEl, isOpen, onDone) {
         if (reduceMotion || !frameEl || !triggerEl) { if (onDone) onDone(); return; }
@@ -1035,6 +1083,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       function openUploadFrame() {
         if (!overlay || !frame) return;
+        collapseAllSubfolders();
         clearFolderSelections();
         overlay.classList.remove('hidden');
         overlay.classList.add('flex');
@@ -1082,15 +1131,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             var subList = document.getElementById(targetId);
             var icon = btn.querySelector('.material-symbols-outlined');
             if (!subList) return;
-            var isHidden = subList.hidden;
-            subList.hidden = !isHidden;
-            btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-            if (icon) icon.textContent = isHidden ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
+            var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+            verticalReveal(subList, willOpen);
+            btn.setAttribute('aria-expanded', String(willOpen));
+            if (icon) icon.textContent = willOpen ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
           });
         });
       }
       bindToggleButtons('[data-toggle-subfolders]');
       bindToggleButtons('[data-move-toggle]');
+
+      function collapseAllSubfolders() {
+        document.querySelectorAll('[data-toggle-subfolders], [data-move-toggle], [data-new-folder-toggle]').forEach(function (btn) {
+          var targetId = btn.getAttribute('data-toggle-subfolders') || btn.getAttribute('data-move-toggle') || btn.getAttribute('data-new-folder-toggle');
+          var subList = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (subList) { if (subList._vrAnim) subList._vrAnim.cancel(); subList.hidden = true; }
+          btn.setAttribute('aria-expanded', 'false');
+          if (icon) icon.textContent = 'keyboard_arrow_right';
+        });
+      }
 
       function bindFolderSelection(btnSelector, checkClass, onSelect) {
         var btns = document.querySelectorAll(btnSelector);
@@ -1133,10 +1193,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var subList = document.getElementById(targetId);
           var icon = btn.querySelector('.material-symbols-outlined');
           if (!subList) return;
-          var isHidden = subList.hidden;
-          subList.hidden = !isHidden;
-          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-          if (icon) icon.textContent = isHidden ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
+          var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+          verticalReveal(subList, willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+          if (icon) icon.textContent = willOpen ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
         });
       });
 
@@ -1225,6 +1285,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function openPopFrame(overlayEl, frameEl, triggerEl) {
         if (!overlayEl || !frameEl) return;
+        collapseAllSubfolders();
         overlayEl.classList.remove('hidden');
         overlayEl.setAttribute('aria-hidden', 'false');
         frameEl.style.display = 'block';
@@ -1269,7 +1330,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           var renameInput = document.getElementById('rename-file-input');
           if (renameInput) renameInput.value = name;
           var renameForm = document.getElementById('inline-rename-form');
-          if (renameForm) renameForm.hidden = true;
+          if (renameForm) { if (renameForm._vrAnim) renameForm._vrAnim.cancel(); renameForm.hidden = true; }
+          var locPanel = document.getElementById('location-tree-panel');
+          if (locPanel) { if (locPanel._vrAnim) locPanel._vrAnim.cancel(); locPanel.hidden = true; }
+          var locBtn = document.getElementById('action-location-btn');
+          if (locBtn) locBtn.setAttribute('aria-expanded', 'false');
+          var locChevron = document.getElementById('location-chevron');
+          if (locChevron) locChevron.style.transform = '';
           openPopFrame(fileActionsOverlay, fileActionsFrame, btn);
         });
       });
@@ -1283,11 +1350,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var saveRenameBtn = document.getElementById('save-rename-btn');
       if (renameBtn && renameForm) {
         renameBtn.addEventListener('click', function () {
-          renameForm.hidden = !renameForm.hidden;
-          if (!renameForm.hidden && renameInput) { renameInput.focus(); renameInput.select(); }
+          var willOpen = renameForm.hidden;
+          verticalReveal(renameForm, willOpen, function () { if (willOpen && renameInput) { renameInput.focus(); renameInput.select(); } });
         });
       }
-      if (cancelRenameBtn && renameForm) cancelRenameBtn.addEventListener('click', function () { renameForm.hidden = true; });
+      if (cancelRenameBtn && renameForm) cancelRenameBtn.addEventListener('click', function () { verticalReveal(renameForm, false); });
       if (saveRenameBtn && renameForm && renameInput) {
         saveRenameBtn.addEventListener('click', function () {
           var next = renameInput.value.trim();
@@ -1296,7 +1363,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (nameEl) nameEl.textContent = next;
             currentFileRow.setAttribute('data-file-name', next.toLowerCase());
           }
-          renameForm.hidden = true;
+          verticalReveal(renameForm, false);
         });
       }
 
@@ -1305,10 +1372,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var locationChevron = document.getElementById('location-chevron');
       if (locationBtn && locationPanel) {
         locationBtn.addEventListener('click', function () {
-          var isHidden = locationPanel.hidden;
-          locationPanel.hidden = !isHidden;
-          locationBtn.setAttribute('aria-expanded', String(isHidden));
-          if (locationChevron) locationChevron.style.transform = isHidden ? 'rotate(180deg)' : '';
+          var willOpen = !btnExpanded(locationBtn);
+          verticalReveal(locationPanel, willOpen);
+          locationBtn.setAttribute('aria-expanded', String(willOpen));
+          if (locationChevron) locationChevron.style.transform = willOpen ? 'rotate(180deg)' : '';
         });
       }
 
@@ -1334,6 +1401,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var cancelNewFolderBtn = document.getElementById('cancel-new-folder-btn');
       var createFolderBtn = document.getElementById('create-folder-submit-btn');
       function resetNewFolderForm() {
+        collapseAllSubfolders();
         var nameInput = document.getElementById('new-folder-name');
         if (nameInput) nameInput.value = 'Untitled Folder';
         var parentSel = document.getElementById('new-folder-parent');
@@ -1427,11 +1495,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var saveFolderRenameBtn = document.getElementById('save-folder-rename-btn');
       if (folderRenameBtn && folderRenameForm) {
         folderRenameBtn.addEventListener('click', function () {
-          folderRenameForm.hidden = !folderRenameForm.hidden;
-          if (!folderRenameForm.hidden && folderRenameInput) { folderRenameInput.focus(); folderRenameInput.select(); }
+          var willOpen = folderRenameForm.hidden;
+          verticalReveal(folderRenameForm, willOpen, function () { if (willOpen && folderRenameInput) { folderRenameInput.focus(); folderRenameInput.select(); } });
         });
       }
-      if (cancelFolderRenameBtn && folderRenameForm) cancelFolderRenameBtn.addEventListener('click', function () { folderRenameForm.hidden = true; });
+      if (cancelFolderRenameBtn && folderRenameForm) cancelFolderRenameBtn.addEventListener('click', function () { verticalReveal(folderRenameForm, false); });
       if (saveFolderRenameBtn && folderRenameForm && folderRenameInput) {
         saveFolderRenameBtn.addEventListener('click', function () {
           var next = folderRenameInput.value.trim();
@@ -1439,12 +1507,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             var n = currentFolderCard.querySelector('span[data-design-text-token="label-lg"]');
             if (n) n.textContent = next;
           }
-          folderRenameForm.hidden = true;
+          verticalReveal(folderRenameForm, false);
         });
       }
 
+      var typeFilterBtn = document.getElementById('type-filter-btn');
+      var typeFilterMenu = document.getElementById('type-filter-menu');
+      var typeFilterLabel = document.getElementById('type-filter-label');
+      var peopleFilterBtn = document.getElementById('people-filter-btn');
+      var peopleFilterMenu = document.getElementById('people-filter-menu');
+      var peopleFilterLabel = document.getElementById('people-filter-label');
+
+      function setFilterMenu(menu, btn, open) {
+        if (!menu || !btn) return;
+        if ((btn.getAttribute('aria-expanded') === 'true') === open) return;
+        btn.setAttribute('aria-expanded', String(open));
+        verticalReveal(menu, open);
+      }
+      function closeFilterMenus() {
+        if (typeFilterBtn && typeFilterBtn.getAttribute('aria-expanded') === 'true') setFilterMenu(typeFilterMenu, typeFilterBtn, false);
+        if (peopleFilterBtn && peopleFilterBtn.getAttribute('aria-expanded') === 'true') setFilterMenu(peopleFilterMenu, peopleFilterBtn, false);
+      }
+      if (typeFilterBtn && typeFilterMenu) {
+        typeFilterBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = typeFilterBtn.getAttribute('aria-expanded') !== 'true';
+          closeFilterMenus();
+          setFilterMenu(typeFilterMenu, typeFilterBtn, willOpen);
+        });
+      }
+      if (peopleFilterBtn && peopleFilterMenu) {
+        peopleFilterBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var willOpen = peopleFilterBtn.getAttribute('aria-expanded') !== 'true';
+          closeFilterMenus();
+          setFilterMenu(peopleFilterMenu, peopleFilterBtn, willOpen);
+        });
+      }
+      document.querySelectorAll('.type-filter-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          if (typeFilterLabel) typeFilterLabel.textContent = opt.getAttribute('data-type-filter');
+          closeFilterMenus();
+        });
+      });
+      document.querySelectorAll('.people-filter-option').forEach(function (opt) {
+        opt.addEventListener('click', function () {
+          if (peopleFilterLabel) peopleFilterLabel.textContent = opt.getAttribute('data-person-filter');
+          closeFilterMenus();
+        });
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#type-filter-btn, #type-filter-menu, #people-filter-btn, #people-filter-menu')) closeFilterMenus();
+      });
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
+          closeFilterMenus();
           closeMove();
           closeFileActions();
           closeFolderActions();
