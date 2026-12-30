@@ -226,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Workspace Body: Full-Width Shared Drive Canvas -->
     <div class="flex-1 flex px-gutter-md pb-gutter-md">
       <!-- Main Drive Content Surface -->
-      <main class="flex-1 bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-lg min-w-0 shadow-sm">
+      <main id="main-frame" class="relative z-0 flex-1 bg-light-surface-container-lowest rounded-xl p-gutter-lg flex flex-col gap-gutter-lg min-w-0 shadow-sm overflow-visible">
         <!-- Page Header & View Controls -->
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
@@ -524,6 +524,189 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </table>
           </div>
         </section>
+
+  <!-- File Actions Overlay (positioned left of action button) -->
+  <div id="file-actions-overlay" class="absolute inset-0 z-50 hidden pointer-events-none" aria-hidden="true">
+    <div id="file-actions-backdrop" class="absolute inset-0 bg-transparent pointer-events-auto"></div>
+    <section id="file-actions-frame" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-label="File actions" class="absolute w-full max-w-[400px] rounded-xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden pointer-events-auto" style="display:none;">
+      <header class="flex items-center justify-end px-gutter-sm pt-gutter-sm pb-0">
+        <button id="close-file-actions-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close actions" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </header>
+
+      <div class="px-gutter-sm pb-gutter-sm flex flex-col gap-0.5">
+        <button id="action-open-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">open_in_new</span>
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Open file</span>
+            <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Preview or edit in Google Workspace</span>
+          </div>
+        </button>
+
+        <button id="action-download-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">download</span>
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Download</span>
+            <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Save a copy to your device</span>
+          </div>
+        </button>
+
+        <button id="action-rename-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_rename_outline</span>
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Rename</span>
+            <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Edit file name in Shared Drive</span>
+          </div>
+        </button>
+
+        <form id="inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <label for="rename-file-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New file name</label>
+          <input id="rename-file-input" type="text" value="Q4_Client_Onboarding_Tracker.gsheet" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
+          <div class="flex items-center justify-end gap-gutter-xs">
+            <button id="cancel-rename-btn" type="button" class="px-gutter-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+            </button>
+            <button id="save-rename-btn" type="submit" class="px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Save</span>
+            </button>
+          </div>
+        </form>
+
+        <button id="action-move-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_move</span>
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Move to folder</span>
+            <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Select a folder or subfolder</span>
+          </div>
+        </button>
+
+        <button id="action-location-btn" type="button" aria-expanded="false" aria-controls="location-tree-panel" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">folder_open</span>
+          <div class="flex-1 min-w-0">
+            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Show location</span>
+            <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">View folder and subfolder path</span>
+          </div>
+          <span id="location-chevron" class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+        </button>
+
+        <div id="location-tree-panel" hidden class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mb-0.5">File location</span>
+
+          <div class="flex items-center gap-1.5 py-0.5 text-light-on-surface">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Client Deliverables</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 pl-3 py-0.5 text-light-on-surface">
+            <span class="inline-block w-2.5 h-3 border-l border-b border-light-outline rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">2026 Proposals</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 pl-7 py-0.5 text-light-on-surface">
+            <span class="inline-block w-2.5 h-3 border-l border-b border-light-outline rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Enterprise</span>
+          </div>
+
+          <div class="flex items-center gap-1.5 pl-11 py-0.5">
+            <span class="inline-block w-2.5 h-3 border-l border-b border-light-primary rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-[15px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Q4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
+        <button id="action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span>
+        </button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Move to Folder Overlay (positioned left of Move to folder button) -->
+  <div id="move-folder-overlay" class="absolute inset-0 z-[60] hidden pointer-events-none" aria-hidden="true">
+    <div id="move-folder-backdrop" class="absolute inset-0 bg-transparent pointer-events-auto"></div>
+    <section id="move-folder-frame" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="move-folder-title" class="absolute w-full max-w-[360px] rounded-xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden pointer-events-auto" style="display:none;">
+      <header class="flex items-start justify-between gap-gutter-sm px-gutter-md pt-gutter-md pb-gutter-sm border-b border-light-outline-variant">
+        <div>
+          <h2 id="move-folder-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Move to folder</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Choose a destination in the shared drive.</p>
+        </div>
+        <button id="close-move-frame-btn" type="button" aria-label="Close" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </header>
+      <div class="p-gutter-sm max-h-[320px] overflow-y-auto">
+        <div id="move-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-gutter-xs">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-move-toggle="move-sub-client" aria-expanded="true" aria-label="Toggle Client Deliverables subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
+              <button type="button" data-move-folder="Client Deliverables" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Client Deliverables</span></span></button>
+            </div>
+            <div id="move-sub-client" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-gutter-xs">
+              <button type="button" data-move-folder="Client Deliverables / 2026 Proposals" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">2026 Proposals</span></span></button>
+              <button type="button" data-move-folder="Client Deliverables / Signed Contracts" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Signed Contracts</span></span><span class="move-check-icon material-symbols-outlined text-[18px]" aria-hidden="true">check</span></button>
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-move-toggle="move-sub-finance" aria-expanded="true" aria-label="Toggle Q4 Finance Audits subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
+              <button type="button" data-move-folder="Q4 Finance Audits" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Q4 Finance Audits</span></span></button>
+            </div>
+            <div id="move-sub-finance" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-gutter-xs">
+              <button type="button" data-move-folder="Q4 Finance Audits / Vendor Invoices" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Vendor Invoices</span></span></button>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs"><button type="button" aria-label="HR Onboarding has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button><button type="button" data-move-folder="HR Onboarding" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">HR Onboarding</span></span></button></div>
+          <div class="flex items-center gap-gutter-xs"><button type="button" aria-label="Engineering Specs has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button><button type="button" data-move-folder="Engineering Specs" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Engineering Specs</span></span></button></div>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
+        <button id="cancel-move-frame-btn" type="button" class="px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
+        <button id="confirm-move-frame-btn" type="button" class="px-gutter-lg py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Move</span></button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Folder Actions Overlay (positioned left of folder action button) -->
+  <div id="folder-actions-overlay" class="absolute inset-0 z-50 hidden pointer-events-none" aria-hidden="true">
+    <div id="folder-actions-backdrop" class="absolute inset-0 bg-transparent pointer-events-auto"></div>
+    <section id="folder-actions-frame" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-label="Folder actions" class="absolute w-[320px] rounded-xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden pointer-events-auto" style="display:none;">
+      <header class="flex items-center justify-end px-gutter-sm pt-gutter-sm pb-0">
+        <button id="close-folder-actions-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close actions" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </header>
+      <div class="px-gutter-sm pb-gutter-sm flex flex-col gap-0.5">
+        <button id="folder-action-open-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">folder_open</span>
+          <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Open folder</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">View files and subfolders inside</span></div>
+        </button>
+        <button id="folder-action-rename-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_rename_outline</span>
+          <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Rename</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Edit folder name in Shared Drive</span></div>
+        </button>
+        <form id="folder-inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <label for="rename-folder-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New folder name</label>
+          <input id="rename-folder-input" type="text" value="" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
+          <div class="flex items-center justify-end gap-gutter-xs">
+            <button id="cancel-folder-rename-btn" type="button" class="px-gutter-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high cursor-pointer"><span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span></button>
+            <button id="save-folder-rename-btn" type="submit" class="px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer"><span data-design-text-token="label-md" class="font-label text-label-md">Save</span></button>
+          </div>
+        </form>
+        <button id="folder-action-download-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">download</span>
+          <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Download</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Download folder as a ZIP archive</span></div>
+        </button>
+      </div>
+      <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
+        <button id="folder-action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span></button>
+      </footer>
+    </section>
+  </div>
+
       </main>
     </div>
   </div>
@@ -660,114 +843,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
-  <!-- File Actions Overlay (positioned left of action button) -->
-  <div id="file-actions-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
-    <div id="file-actions-backdrop" class="absolute inset-0 bg-transparent"></div>
-    <section id="file-actions-frame" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-label="File actions" class="fixed w-[320px] rounded-xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden" style="display:none;">
-      <header class="flex items-center justify-end px-gutter-sm pt-gutter-sm pb-0">
-        <button id="close-file-actions-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close actions" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[18px]">close</span>
-        </button>
-      </header>
-      <div class="px-gutter-sm pb-gutter-sm flex flex-col gap-0.5">
-        <button id="action-open-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">open_in_new</span>
-          <div class="flex-1 min-w-0">
-            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Open file</span>
-          </div>
-        </button>
-        <button id="action-download-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">download</span>
-          <div class="flex-1 min-w-0">
-            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Download</span>
-          </div>
-        </button>
-        <button id="action-rename-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_rename_outline</span>
-          <div class="flex-1 min-w-0">
-            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Rename</span>
-          </div>
-        </button>
-        <form id="inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-          <label for="rename-file-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New file name</label>
-          <input id="rename-file-input" type="text" value="" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
-          <div class="flex items-center justify-end gap-gutter-xs">
-            <button id="cancel-rename-btn" type="button" class="px-gutter-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high cursor-pointer">
-              <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
-            </button>
-            <button id="save-rename-btn" type="submit" class="px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer">
-              <span data-design-text-token="label-md" class="font-label text-label-md">Save</span>
-            </button>
-          </div>
-        </form>
-        <button id="action-move-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_move</span>
-          <div class="flex-1 min-w-0">
-            <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Move to folder</span>
-          </div>
-          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
-        </button>
-      </div>
-      <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
-        <button id="action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span>
-        </button>
-      </footer>
-    </section>
-  </div>
-
-  <!-- Move to Folder Overlay (positioned left of Move to folder button) -->
-  <div id="move-folder-overlay" class="fixed inset-0 z-[60] hidden" aria-hidden="true">
-    <div id="move-folder-backdrop" class="absolute inset-0 bg-transparent"></div>
-    <section id="move-folder-frame" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="move-frame-title" class="fixed w-[360px] rounded-xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden" style="display:none;">
-      <header class="flex items-start justify-between gap-gutter-md px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-light-outline-variant">
-        <div class="min-w-0">
-          <h2 id="move-frame-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Move to folder</h2>
-        </div>
-        <button id="close-move-frame-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px]">close</span>
-        </button>
-      </header>
-      <div class="p-gutter-lg flex flex-col gap-gutter-sm">
-        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Select folder</span>
-        <div id="move-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-gutter-xs">
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" data-move-toggle="move-sub-client" aria-expanded="true" aria-label="Toggle Client Deliverables subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
-              <button type="button" data-move-folder="Client Deliverables" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Client Deliverables</span></span></button>
-            </div>
-            <div id="move-sub-client" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-gutter-xs">
-              <button type="button" data-move-folder="Client Deliverables / 2026 Proposals" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">2026 Proposals</span></span></button>
-              <button type="button" data-move-folder="Client Deliverables / Signed Contracts" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Signed Contracts</span></span><span class="move-check-icon material-symbols-outlined text-[18px]" aria-hidden="true">check</span></button>
-            </div>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" data-move-toggle="move-sub-finance" aria-expanded="true" aria-label="Toggle Q4 Finance Audits subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
-              <button type="button" data-move-folder="Q4 Finance Audits" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Q4 Finance Audits</span></span></button>
-            </div>
-            <div id="move-sub-finance" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-gutter-xs">
-              <button type="button" data-move-folder="Q4 Finance Audits / Vendor Invoices" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Vendor Invoices</span></span></button>
-            </div>
-          </div>
-          <div class="flex items-center gap-gutter-xs">
-            <button type="button" aria-label="HR Onboarding has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button>
-            <button type="button" data-move-folder="HR Onboarding" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">HR Onboarding</span></span></button>
-          </div>
-          <div class="flex items-center gap-gutter-xs">
-            <button type="button" aria-label="Engineering Specs has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button>
-            <button type="button" data-move-folder="Engineering Specs" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Engineering Specs</span></span></button>
-          </div>
-        </div>
-      </div>
-      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg pb-gutter-lg pt-gutter-md border-t border-light-outline-variant">
-        <button id="cancel-move-frame-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label hover:bg-light-surface-container-low cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
-        <button id="confirm-move-frame-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Move</span></button>
-      </footer>
-    </section>
-  </div>
-
   <!-- New Folder Overlay -->
   <div id="new-folder-overlay" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-lg" aria-hidden="true">
     <div id="new-folder-backdrop" class="absolute inset-0 bg-light-on-surface/40"></div>
@@ -831,41 +906,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="create-folder-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Create</span></button>
       </footer>
       </div>
-    </section>
-  </div>
-
-  <!-- Folder Actions Overlay (positioned left of folder action button) -->
-  <div id="folder-actions-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
-    <div id="folder-actions-backdrop" class="absolute inset-0 bg-transparent"></div>
-    <section id="folder-actions-frame" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-label="Folder actions" class="fixed w-[320px] rounded-xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl border border-light-outline-variant overflow-hidden" style="display:none;">
-      <header class="flex items-center justify-end px-gutter-sm pt-gutter-sm pb-0">
-        <button id="close-folder-actions-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close actions" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
-      </header>
-      <div class="px-gutter-sm pb-gutter-sm flex flex-col gap-0.5">
-        <button id="folder-action-open-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">folder_open</span>
-          <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Open folder</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">View files and subfolders inside</span></div>
-        </button>
-        <button id="folder-action-rename-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_rename_outline</span>
-          <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Rename</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Edit folder name in Shared Drive</span></div>
-        </button>
-        <form id="folder-inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-          <label for="rename-folder-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New folder name</label>
-          <input id="rename-folder-input" type="text" value="" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
-          <div class="flex items-center justify-end gap-gutter-xs">
-            <button id="cancel-folder-rename-btn" type="button" class="px-gutter-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high cursor-pointer"><span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span></button>
-            <button id="save-folder-rename-btn" type="submit" class="px-gutter-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container cursor-pointer"><span data-design-text-token="label-md" class="font-label text-label-md">Save</span></button>
-          </div>
-        </form>
-        <button id="folder-action-download-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">download</span>
-          <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Download</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Download folder as a ZIP archive</span></div>
-        </button>
-      </div>
-      <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
-        <button id="folder-action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span></button>
-      </footer>
     </section>
   </div>
 
@@ -1100,18 +1140,87 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
+      var mainFrame = document.getElementById('main-frame');
+
       function positionFrameLeftOfTrigger(frameEl, triggerEl) {
+        if (!mainFrame || !frameEl || !triggerEl) return;
         var rect = triggerEl.getBoundingClientRect();
+        var mainRect = mainFrame.getBoundingClientRect();
         var frameW = frameEl.offsetWidth || 320;
+        var frameH = frameEl.offsetHeight || 200;
         var gap = 8;
-        var left = rect.left - frameW - gap;
-        var top = rect.top;
-        if (left < 8) left = 8;
-        var maxTop = window.innerHeight - frameEl.offsetHeight - 8;
-        if (top > maxTop) top = Math.max(8, maxTop);
-        if (top < 8) top = 8;
+        var left = (rect.left - mainRect.left) - frameW - gap;
+        var top = rect.top - mainRect.top;
+        var minLeft = 8;
+        var maxLeft = mainFrame.clientWidth - frameW - 8;
+        var minTop = mainFrame.scrollTop + 8;
+        var visibleBottom = mainFrame.scrollTop + mainFrame.clientHeight - frameH - 8;
+        if (left < minLeft) left = minLeft;
+        if (left > maxLeft) left = Math.max(minLeft, maxLeft);
+        if (top < minTop) top = minTop;
+        if (top > visibleBottom) top = Math.max(minTop, visibleBottom);
+        frameEl.style.position = 'absolute';
         frameEl.style.left = left + 'px';
         frameEl.style.top = top + 'px';
+      }
+
+      function animatePopFrame(frameEl, triggerEl, isOpen, onDone) {
+        if (reduceMotion || !mainFrame || !frameEl || !triggerEl) { if (onDone) onDone(); return; }
+        var mainRect = mainFrame.getBoundingClientRect();
+        var triggerRect = triggerEl.getBoundingClientRect();
+        var frameW = frameEl.offsetWidth;
+        var frameH = frameEl.offsetHeight;
+        if (!frameW || !frameH) { if (onDone) onDone(); return; }
+        var finalLeft = frameEl.offsetLeft;
+        var finalTop = frameEl.offsetTop;
+        var triggerLeft = triggerRect.left - mainRect.left;
+        var triggerTop = triggerRect.top - mainRect.top;
+        var dx = triggerLeft - finalLeft;
+        var dy = triggerTop - finalTop;
+        var sx = triggerRect.width / frameW;
+        var sy = triggerRect.height / frameH;
+        var fromTransform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')';
+        var toTransform = 'translate(0px, 0px) scale(1, 1)';
+        var invFrom = 'scale(' + (1 / sx) + ',' + (1 / sy) + ')';
+        var invTo = 'scale(1, 1)';
+        var triggerStyle = window.getComputedStyle(triggerEl);
+        var frameStyle = window.getComputedStyle(frameEl);
+        var fromRadius = isOpen ? triggerStyle.borderRadius : frameStyle.borderRadius;
+        var toRadius = isOpen ? frameStyle.borderRadius : triggerStyle.borderRadius;
+        var fromBg = isOpen ? triggerStyle.backgroundColor : frameStyle.backgroundColor;
+        var toBg = isOpen ? frameStyle.backgroundColor : triggerStyle.backgroundColor;
+        var prevOrigin = frameEl.style.transformOrigin;
+        frameEl.style.transformOrigin = 'top left';
+        var frameAnim = frameEl.animate([
+          { transform: isOpen ? fromTransform : toTransform, borderRadius: fromRadius, backgroundColor: fromBg },
+          { transform: isOpen ? toTransform : fromTransform, borderRadius: toRadius, backgroundColor: toBg }
+        ], { duration: 350, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' });
+        var content = frameEl.firstElementChild;
+        var contentAnim = null;
+        if (content) {
+          var prevContentOrigin = content.style.transformOrigin;
+          content.style.transformOrigin = 'top left';
+          contentAnim = content.animate([
+            { opacity: isOpen ? 0 : 1, transform: isOpen ? invFrom : invTo },
+            { opacity: isOpen ? 0 : 1, transform: isOpen ? invFrom : invTo, offset: 0.15 },
+            { opacity: isOpen ? 1 : 0, transform: isOpen ? invTo : invFrom }
+          ], { duration: 350, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' });
+          contentAnim.onfinish = function () { contentAnim.cancel(); content.style.opacity = ''; content.style.transform = ''; content.style.transformOrigin = prevContentOrigin; };
+        }
+        var triggerAnim = triggerEl.animate([
+          { opacity: isOpen ? 1 : 0 },
+          { opacity: isOpen ? 0 : 1 }
+        ], { duration: 200, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' });
+        frameAnim.onfinish = function () {
+          frameAnim.cancel();
+          frameEl.style.transform = '';
+          frameEl.style.borderRadius = '';
+          frameEl.style.backgroundColor = '';
+          frameEl.style.transformOrigin = prevOrigin;
+          triggerAnim.cancel();
+          triggerEl.style.opacity = '';
+          if (onDone) onDone();
+        };
       }
 
       function openPopFrame(overlayEl, frameEl, triggerEl) {
@@ -1119,23 +1228,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         overlayEl.classList.remove('hidden');
         overlayEl.setAttribute('aria-hidden', 'false');
         frameEl.style.display = 'block';
-        frameEl.classList.remove('pop-frame-closing');
+        frameEl.style.position = 'absolute';
         if (triggerEl) positionFrameLeftOfTrigger(frameEl, triggerEl);
-        frameEl.classList.add('pop-frame-opening');
+        animatePopFrame(frameEl, triggerEl, true);
       }
 
-      function closePopFrame(overlayEl, frameEl) {
+      function closePopFrame(overlayEl, frameEl, triggerEl) {
         if (!overlayEl || !frameEl || overlayEl.classList.contains('hidden')) return;
-        frameEl.classList.remove('pop-frame-opening');
-        frameEl.classList.add('pop-frame-closing');
-        var done = function () {
-          frameEl.classList.remove('pop-frame-closing');
+        if (reduceMotion) {
           frameEl.style.display = 'none';
           overlayEl.classList.add('hidden');
           overlayEl.setAttribute('aria-hidden', 'true');
-          frameEl.removeEventListener('animationend', done);
-        };
-        frameEl.addEventListener('animationend', done);
+          return;
+        }
+        animatePopFrame(frameEl, triggerEl, false, function () {
+          frameEl.style.display = 'none';
+          overlayEl.classList.add('hidden');
+          overlayEl.setAttribute('aria-hidden', 'true');
+        });
       }
 
       var fileActionsOverlay = document.getElementById('file-actions-overlay');
@@ -1144,7 +1254,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var closeFileActionsBtn = document.getElementById('close-file-actions-btn');
       var currentFileRow = null;
 
-      function closeFileActions() { closePopFrame(fileActionsOverlay, fileActionsFrame); }
+      function fileActionsTrigger() { return currentFileRow ? currentFileRow.querySelector('.file-action-trigger') : null; }
+      function closeFileActions() { closePopFrame(fileActionsOverlay, fileActionsFrame, fileActionsTrigger()); }
 
       document.querySelectorAll('.file-action-trigger').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
@@ -1189,6 +1300,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      var locationBtn = document.getElementById('action-location-btn');
+      var locationPanel = document.getElementById('location-tree-panel');
+      var locationChevron = document.getElementById('location-chevron');
+      if (locationBtn && locationPanel) {
+        locationBtn.addEventListener('click', function () {
+          var isHidden = locationPanel.hidden;
+          locationPanel.hidden = !isHidden;
+          locationBtn.setAttribute('aria-expanded', String(isHidden));
+          if (locationChevron) locationChevron.style.transform = isHidden ? 'rotate(180deg)' : '';
+        });
+      }
+
       var moveOverlay = document.getElementById('move-folder-overlay');
       var moveFrame = document.getElementById('move-folder-frame');
       var moveBackdrop = document.getElementById('move-folder-backdrop');
@@ -1196,7 +1319,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var closeMoveBtn = document.getElementById('close-move-frame-btn');
       var cancelMoveBtn = document.getElementById('cancel-move-frame-btn');
       var confirmMoveBtn = document.getElementById('confirm-move-frame-btn');
-      function closeMove() { closePopFrame(moveOverlay, moveFrame); }
+      function closeMove() { closePopFrame(moveOverlay, moveFrame, moveBtn); }
       if (moveBtn) moveBtn.addEventListener('click', function (e) { e.stopPropagation(); openPopFrame(moveOverlay, moveFrame, moveBtn); });
       if (closeMoveBtn) closeMoveBtn.addEventListener('click', closeMove);
       if (cancelMoveBtn) cancelMoveBtn.addEventListener('click', closeMove);
@@ -1276,7 +1399,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var folderActionsBackdrop = document.getElementById('folder-actions-backdrop');
       var closeFolderActionsBtn = document.getElementById('close-folder-actions-btn');
       var currentFolderCard = null;
-      function closeFolderActions() { closePopFrame(folderActionsOverlay, folderActionsFrame); }
+      function folderActionsTrigger() { return currentFolderCard ? currentFolderCard.querySelector('.folder-action-trigger') : null; }
+      function closeFolderActions() { closePopFrame(folderActionsOverlay, folderActionsFrame, folderActionsTrigger()); }
       document.querySelectorAll('.folder-action-trigger').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
