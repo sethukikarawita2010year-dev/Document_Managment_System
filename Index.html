@@ -1,7 +1,7 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shared Drive â€” Workspace Portal</title>
+  <title>Shared Drive Ã¢â‚¬â€ Workspace Portal</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -315,36 +315,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md" class="font-label text-label-md">New folder</span>
             </button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Client Deliverables</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Q4 Finance Audits</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">HR Onboarding</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Engineering Specs</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-          </div>
+          <div id="folders-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md"></div>
         </section>
 
         <!-- Files Table -->
@@ -363,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-design-text-token="label-md" class="font-label text-label-md">Name</span>
                   </th>
                   <th scope="col" aria-sort="none" class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-label">
-                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded By</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded by / Owner</span>
                   </th>
                   <th scope="col" aria-sort="none" class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-label">
                     <span data-design-text-token="label-md" class="font-label text-label-md">Role</span>
@@ -380,168 +351,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody id="drive-files-tbody" class="divide-y divide-light-outline-variant">
-                <tr data-file-name="Q4_Client_Onboarding_Tracker.gsheet client onboarding tracker" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">table_chart</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Q4_Client_Onboarding_Tracker.gsheet</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Maya Lin</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-system-border bg-role-system-bg text-role-system-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">System Admin</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 28, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">420 KB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Workspace_Migration_Runbook.gdoc migration runbook" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">description</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Workspace_Migration_Runbook.gdoc</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Daniel Park</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-security-border bg-role-security-bg text-role-security-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Security Admin</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 27, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">1.4 MB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="2026_Vendor_Compliance_Audit.pdf compliance audit pdf" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">picture_as_pdf</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">2026_Vendor_Compliance_Audit.pdf</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Elena Vance</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-thirdparty-border bg-role-thirdparty-bg text-role-thirdparty-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Third Party</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 23, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">3.8 MB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Apps_Script_Portal_Deck.gslides slides presentation" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">slideshow</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Apps_Script_Portal_Deck.gslides</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Priya Nair</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-lecturer-border bg-role-lecturer-bg text-role-lecturer-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Lecturer</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 19, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">6.1 MB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Finance_Audit_Export_Q4.csv finance csv" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">csv</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Finance_Audit_Export_Q4.csv</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Alex Rivera</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-student-border bg-role-student-bg text-role-student-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Student</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 15, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">890 KB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Engineering_API_Contract_v3.gdoc api spec" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">description</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Engineering_API_Contract_v3.gdoc</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Samir Patel</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-system-border bg-role-system-bg text-role-system-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">System Admin</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 11, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">760 KB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -962,22 +771,213 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var specificSearch = document.getElementById('specific-file-search');
       var tbody = document.getElementById('drive-files-tbody');
       var countBadge = document.getElementById('file-count-badge');
+      var foldersGrid = document.getElementById('folders-grid');
+      var allFiles = [];
+      var TYPE_ICONS = {
+        pdf: { icon: 'picture_as_pdf', cls: 'text-light-error' },
+        word: { icon: 'description', cls: 'text-light-primary' },
+        sheets: { icon: 'table_chart', cls: 'text-success' },
+        csv: { icon: 'csv', cls: 'text-success' },
+        slides: { icon: 'slideshow', cls: 'text-warning' }
+      };
+      var GENERIC_ICON = { icon: 'insert_drive_file', cls: 'text-light-on-surface-variant' };
 
-      if (specificSearch && tbody) {
-        specificSearch.addEventListener('input', function () {
-          var q = specificSearch.value.trim().toLowerCase();
-          var rows = tbody.querySelectorAll('tr');
-          var visible = 0;
-          rows.forEach(function (row) {
-            var name = (row.getAttribute('data-file-name') || '').toLowerCase();
-            var match = !q || name.indexOf(q) !== -1;
-            row.hidden = !match;
-            if (match) visible += 1;
-          });
-          if (countBadge) {
-            countBadge.textContent = visible + (visible === 1 ? ' item' : ' items');
-          }
+      function formatSize(bytes) {
+        if (bytes === null || bytes === undefined || bytes === '' || isNaN(Number(bytes))) return 'â€”';
+        var n = Number(bytes);
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1).replace(/\.0$/, '') + ' KB';
+        if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(1).replace(/\.0$/, '') + ' MB';
+        return (n / (1024 * 1024 * 1024)).toFixed(1).replace(/\.0$/, '') + ' GB';
+      }
+      function formatModified(value) {
+        if (!value) return 'â€”';
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return String(value);
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+      function setCount(n) {
+        if (countBadge) countBadge.textContent = n + (n === 1 ? ' item' : ' items');
+      }
+      function applySearch() {
+        var q = specificSearch ? specificSearch.value.trim().toLowerCase() : '';
+        var rows = tbody ? tbody.querySelectorAll('tr[data-file-id]') : [];
+        var visible = 0;
+        rows.forEach(function (row) {
+          var name = (row.getAttribute('data-file-name') || '').toLowerCase();
+          var match = !q || name.indexOf(q) !== -1;
+          row.hidden = !match;
+          if (match) visible += 1;
         });
+        setCount(visible);
+      }
+      if (specificSearch && tbody) {
+        specificSearch.addEventListener('input', applySearch);
+      }
+
+      function renderFolders(folders) {
+        if (!foldersGrid) return;
+        foldersGrid.textContent = '';
+        (folders || []).forEach(function (folder) {
+          var card = document.createElement('div');
+          card.className = 'folder-card flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer';
+          card.setAttribute('data-folder-id', folder.id);
+          var left = document.createElement('div');
+          left.className = 'flex items-center gap-gutter-sm min-w-0';
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[22px] text-light-on-surface-variant';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = 'folder';
+          var name = document.createElement('span');
+          name.className = 'font-label text-label-lg text-light-on-surface truncate';
+          name.setAttribute('data-design-text-token', 'label-lg');
+          name.textContent = folder.name || '';
+          left.appendChild(icon);
+          left.appendChild(name);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'Folder actions');
+          btn.className = 'folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer';
+          var more = document.createElement('span');
+          more.className = 'material-symbols-outlined text-[18px]';
+          more.setAttribute('aria-hidden', 'true');
+          more.textContent = 'more_vert';
+          btn.appendChild(more);
+          card.appendChild(left);
+          card.appendChild(btn);
+          foldersGrid.appendChild(card);
+        });
+      }
+
+      function renderFiles(files) {
+        if (!tbody) return;
+        tbody.textContent = '';
+        allFiles = (files || []).slice();
+        allFiles.forEach(function (file) {
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+          tr.setAttribute('data-file-id', file.id || '');
+          tr.setAttribute('data-file-name', String(file.name || '').toLowerCase());
+          if (file.url) tr.setAttribute('data-file-url', file.url);
+
+          var tdName = document.createElement('td');
+          tdName.className = 'py-gutter-sm px-gutter-md text-light-on-surface font-body';
+          var nameWrap = document.createElement('div');
+          nameWrap.className = 'flex items-center gap-gutter-sm';
+          var spec = TYPE_ICONS[file.type] || GENERIC_ICON;
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[20px] ' + spec.cls;
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = spec.icon;
+          var name = document.createElement('span');
+          name.className = 'font-body text-body-md';
+          name.setAttribute('data-design-text-token', 'body-md');
+          name.textContent = file.name || '';
+          nameWrap.appendChild(icon);
+          nameWrap.appendChild(name);
+          tdName.appendChild(nameWrap);
+          tr.appendChild(tdName);
+
+          var tdPerson = document.createElement('td');
+          tdPerson.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body';
+          var personLabel = document.createElement('span');
+          personLabel.className = 'block font-label text-label-md text-light-on-surface-variant';
+          personLabel.setAttribute('data-design-text-token', 'label-md');
+          personLabel.textContent = file.personLabel || 'Owner';
+          var person = document.createElement('span');
+          person.className = 'block font-body text-body-md';
+          person.setAttribute('data-design-text-token', 'body-md');
+          person.textContent = file.person || 'Unknown';
+          tdPerson.appendChild(personLabel);
+          tdPerson.appendChild(person);
+          tr.appendChild(tdPerson);
+
+          var tdRole = document.createElement('td');
+          tdRole.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body';
+          var role = document.createElement('span');
+          role.className = 'font-body text-body-md';
+          role.setAttribute('data-design-text-token', 'body-md');
+          role.textContent = 'â€”';
+          tdRole.appendChild(role);
+          tr.appendChild(tdRole);
+
+          var tdDate = document.createElement('td');
+          tdDate.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums';
+          var date = document.createElement('span');
+          date.className = 'font-body text-body-md';
+          date.setAttribute('data-design-text-token', 'body-md');
+          date.textContent = formatModified(file.modified);
+          tdDate.appendChild(date);
+          tr.appendChild(tdDate);
+
+          var tdSize = document.createElement('td');
+          tdSize.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums';
+          var size = document.createElement('span');
+          size.className = 'font-body text-body-md';
+          size.setAttribute('data-design-text-token', 'body-md');
+          size.textContent = formatSize(file.size);
+          tdSize.appendChild(size);
+          tr.appendChild(tdSize);
+
+          var tdActions = document.createElement('td');
+          tdActions.className = 'py-gutter-sm px-gutter-md text-right';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'More actions');
+          btn.className = 'file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer';
+          var more = document.createElement('span');
+          more.className = 'material-symbols-outlined text-[18px]';
+          more.textContent = 'more_vert';
+          btn.appendChild(more);
+          tdActions.appendChild(btn);
+          tr.appendChild(tdActions);
+
+          tbody.appendChild(tr);
+        });
+        bindFileActionTriggers();
+        applySearch();
+      }
+
+      function showLoadError(message) {
+        if (tbody) {
+          tbody.textContent = '';
+          var tr = document.createElement('tr');
+          var td = document.createElement('td');
+          td.colSpan = 6;
+          td.className = 'py-gutter-lg px-gutter-md text-center font-body text-body-md text-light-error';
+          td.textContent = message;
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        }
+        setCount(0);
+      }
+
+      function flattenFiles(node) {
+        var out = [];
+        (node.files || []).forEach(function (f) { out.push(f); });
+        (node.folders || []).forEach(function (child) {
+          flattenFiles(child).forEach(function (f) { out.push(f); });
+        });
+        return out;
+      }
+
+      function loadTree() {
+        if (countBadge) countBadge.textContent = 'Loading...';
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          renderFolders([]);
+          renderFiles([]);
+          return;
+        }
+        google.script.run
+          .withSuccessHandler(function (tree) {
+            renderFolders((tree && tree.folders) || []);
+            renderFiles(flattenFiles(tree || {}));
+          })
+          .withFailureHandler(function (err) {
+            showLoadError('Could not load Drive files: ' + (err && err.message ? err.message : String(err)));
+          })
+          .getTree();
       }
 
       var overlay = document.getElementById('upload-overlay');
@@ -1318,8 +1318,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function fileActionsTrigger() { return currentFileRow ? currentFileRow.querySelector('.file-action-trigger') : null; }
       function closeFileActions() { closePopFrame(fileActionsOverlay, fileActionsFrame, fileActionsTrigger()); }
 
-      document.querySelectorAll('.file-action-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
+      function bindFileActionTriggers() {
+        if (tbody && tbody._fileActionsBound) return;
+        if (!tbody) return;
+        tbody._fileActionsBound = true;
+        tbody.addEventListener('click', function (e) {
+          var btn = e.target.closest('.file-action-trigger');
+          if (!btn) return;
           e.stopPropagation();
           currentFileRow = btn.closest('tr');
           var name = '';
@@ -1339,7 +1344,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (locChevron) locChevron.style.transform = '';
           openPopFrame(fileActionsOverlay, fileActionsFrame, btn);
         });
-      });
+      }
+      bindFileActionTriggers();
       if (closeFileActionsBtn) closeFileActionsBtn.addEventListener('click', closeFileActions);
       if (fileActionsBackdrop) fileActionsBackdrop.addEventListener('click', closeFileActions);
 
@@ -1469,10 +1475,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var currentFolderCard = null;
       function folderActionsTrigger() { return currentFolderCard ? currentFolderCard.querySelector('.folder-action-trigger') : null; }
       function closeFolderActions() { closePopFrame(folderActionsOverlay, folderActionsFrame, folderActionsTrigger()); }
-      document.querySelectorAll('.folder-action-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
+      function bindFolderActionTriggers() {
+        if (foldersGrid && foldersGrid._folderActionsBound) return;
+        if (!foldersGrid) return;
+        foldersGrid._folderActionsBound = true;
+        foldersGrid.addEventListener('click', function (e) {
+          var btn = e.target.closest('.folder-action-trigger');
+          if (!btn) return;
           e.stopPropagation();
-          currentFolderCard = btn.closest('.flex.items-center.justify-between.gap-gutter-sm.px-gutter-md');
+          currentFolderCard = btn.closest('.folder-card');
           var name = '';
           if (currentFolderCard) {
             var n = currentFolderCard.querySelector('span[data-design-text-token="label-lg"]');
@@ -1484,7 +1495,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (f) f.hidden = true;
           openPopFrame(folderActionsOverlay, folderActionsFrame, btn);
         });
-      });
+      }
+      bindFolderActionTriggers();
       if (closeFolderActionsBtn) closeFolderActionsBtn.addEventListener('click', closeFolderActions);
       if (folderActionsBackdrop) folderActionsBackdrop.addEventListener('click', closeFolderActions);
 
@@ -1570,6 +1582,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           closeUploadFrame();
         }
       });
+
+      loadTree();
     })();
   </script>
 

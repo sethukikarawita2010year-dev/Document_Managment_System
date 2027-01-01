@@ -1,5 +1,5 @@
 // 1. Paste the ID of your main Drive folder (the last part of its URL)
-const ROOT_ID = '1nPkE47Cult0f9dDSTU50w19ma68zIYk-';
+const ROOT_ID = '11dfMOkPeRGXuBfCUpH6cBBoJHlr4gbkt';
 const CHUNK = 5 * 1024 * 1024; // must match Index.html
 // Keep this comment so Apps Script asks for write access: DriveApp.createFile()
 
@@ -14,12 +14,42 @@ function getTree() {
   return walk_(DriveApp.getFolderById(ROOT_ID));
 }
 
+function details_(folderId) {
+  const out = {};
+  let pageToken;
+  do {
+    const res = Drive.Files.list({
+      q: "'" + folderId + "' in parents and trashed = false",
+      fields: 'nextPageToken, files(id,size,modifiedTime,properties,owners(emailAddress))',
+      pageSize: 1000,
+      pageToken: pageToken,
+      supportsAllDrives: true,
+      includeItemsFromAllDrives: true
+    });
+    (res.files || []).forEach(function (f) {
+      const uploader = f.properties && f.properties.uploadedBy;
+      const owner = f.owners && f.owners[0] && f.owners[0].emailAddress;
+      out[f.id] = {
+        size: f.size ? Number(f.size) : null,
+        modified: f.modifiedTime,
+        person: uploader || owner || 'Unknown',
+        personLabel: uploader ? 'Uploaded by' : 'Owner'
+      };
+    });
+    pageToken = res.nextPageToken;
+  } while (pageToken);
+  return out;
+}
+
 function walk_(folder) {
   const node = { id: folder.getId(), name: folder.getName(), files: [], folders: [] };
+  const details = details_(node.id);
   const files = folder.getFiles();
   while (files.hasNext()) {
     const f = files.next();
-    node.files.push({ id: f.getId(), name: f.getName(), url: f.getUrl(), type: type_(f.getMimeType()) });
+    const file = { id: f.getId(), name: f.getName(), url: f.getUrl(), type: type_(f.getMimeType()) };
+    Object.assign(file, details[f.getId()] || {});
+    node.files.push(file);
   }
   const subs = folder.getFolders();
   while (subs.hasNext()) node.folders.push(walk_(subs.next()));
@@ -55,7 +85,11 @@ function startUpload(name, mime, folderId) {
     method: 'post',
     contentType: 'application/json',
     headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime },
-    payload: JSON.stringify({ name: name, parents: [folderId] })
+    payload: JSON.stringify({
+      name: name,
+      parents: [folderId],
+      properties: { uploadedBy: Session.getEffectiveUser().getEmail() }
+    })
   });
   const key = Utilities.getUuid();
   const h = res.getHeaders();
