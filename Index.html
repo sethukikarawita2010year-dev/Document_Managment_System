@@ -363,7 +363,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="px-gutter-sm pb-gutter-sm flex flex-col gap-0.5">
         <button id="action-open-btn" type="button" class="flex items-center gap-gutter-sm w-full px-gutter-sm py-1.5 rounded-lg hover:bg-light-surface-container-low text-left transition-colors duration-state-change cursor-pointer">
-          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">open_in_new</span>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">visibility</span>
           <div class="flex-1 min-w-0">
             <span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Open file</span>
             <span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Preview or edit in Google Workspace</span>
@@ -386,7 +386,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </button>
 
-        <form id="inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <form id="inline-rename-form" hidden class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
           <label for="rename-file-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New file name</label>
           <input id="rename-file-input" type="text" value="" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
           <div class="flex items-center justify-end gap-gutter-xs">
@@ -422,6 +422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </div>
 
+      <p id="file-action-status-msg" hidden aria-live="polite" class="px-gutter-md pb-gutter-sm font-body text-body-sm text-light-on-surface-variant"></p>
       <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
         <button id="action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
           <span class="material-symbols-outlined text-[14.58px]" aria-hidden="true">person_add</span>
@@ -445,6 +446,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="p-gutter-sm max-h-[320px] overflow-y-auto">
         <div id="move-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5"></div>
       </div>
+      <p id="move-status-msg" hidden aria-live="polite" class="px-gutter-md pb-gutter-sm font-body text-body-sm text-light-on-surface-variant"></p>
       <footer class="flex items-center justify-end gap-gutter-sm px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
         <button id="cancel-move-frame-btn" type="button" class="px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
         <button id="confirm-move-frame-btn" type="button" class="px-gutter-lg py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Move</span></button>
@@ -490,6 +492,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       </main>
     </div>
+  </div>
+
+  <div id="file-viewer-overlay" class="fixed inset-0 z-[80] hidden items-center justify-center bg-light-on-surface/60 p-gutter-md" aria-hidden="true">
+    <div id="file-viewer-backdrop" class="absolute inset-0"></div>
+    <section class="relative z-10 flex h-full max-h-[calc(100dvh-32px)] w-full max-w-[1280px] flex-col overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="file-viewer-title">
+      <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant px-gutter-md py-gutter-sm">
+        <h2 id="file-viewer-title" class="min-w-0 flex-1 truncate font-headline text-title-lg text-light-on-surface">File preview</h2>
+        <div class="flex shrink-0 items-center gap-gutter-xs">
+          <a id="file-viewer-download-btn" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-lg text-light-primary hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span>Download</span>
+          </a>
+          <button id="close-file-viewer-btn" type="button" aria-label="Close file" class="inline-flex h-9 w-9 items-center justify-center rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </header>
+      <iframe id="file-viewer-iframe" title="File preview" class="min-h-0 flex-1 w-full border-0 bg-light-surface-container-low" allow="clipboard-read; clipboard-write; autoplay; fullscreen"></iframe>
+    </section>
   </div>
 
   <!-- Layered Upload & Folder Selection Dialog (opened by "Upload to folder" button) -->
@@ -633,6 +654,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var locationRequestSeq = 0;
       var activeUpload = false;
       var activeCreateFolder = false;
+      var activeFileMutation = false;
       var selectedFolderIds = new Set();
       var selectedPersonFilter = 'All People';
       var currentViewFolderId = null;
@@ -651,6 +673,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var uploadProgressBar = document.getElementById('upload-progress-bar');
       var uploadPercentLabel = document.getElementById('upload-percent-label');
       var newFolderStatusEl = document.getElementById('new-folder-status-msg');
+      var fileActionStatusEl = document.getElementById('file-action-status-msg');
+      var moveStatusEl = document.getElementById('move-status-msg');
       var folderActionStatusEl = document.getElementById('folder-action-status-msg');
       var mainViewTitle = document.getElementById('main-view-title');
       var backToPreviousFrameBtn = document.getElementById('back-to-previous-frame-btn');
@@ -679,6 +703,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setStatusMessage(uploadStatusEl, msg, isError);
       }
       function setNewFolderStatus(msg, isError) { setStatusMessage(newFolderStatusEl, msg, isError); }
+      function setFileActionStatus(msg, isError) { setStatusMessage(fileActionStatusEl, msg, isError); }
+      function setMoveStatus(msg, isError) { setStatusMessage(moveStatusEl, msg, isError); }
       function setFolderActionStatus(msg, isError) { setStatusMessage(folderActionStatusEl, msg, isError); }
 
       function updateUploadSubmitState() {
@@ -1447,6 +1473,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var fileActionsBackdrop = document.getElementById('file-actions-backdrop');
       var closeFileActionsBtn = document.getElementById('close-file-actions-btn');
       var currentFileId = null;
+      var fileViewerOverlay = document.getElementById('file-viewer-overlay');
+      var fileViewerBackdrop = document.getElementById('file-viewer-backdrop');
+      var fileViewerFrame = document.getElementById('file-viewer-iframe');
+      var fileViewerTitle = document.getElementById('file-viewer-title');
+      var fileViewerDownloadBtn = document.getElementById('file-viewer-download-btn');
+      var closeFileViewerBtn = document.getElementById('close-file-viewer-btn');
 
       var locationBtn = document.getElementById('action-location-btn');
       var locationPanel = document.getElementById('location-tree-panel');
@@ -1474,7 +1506,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var folders = (currentTree && currentTree.folders) || [];
         if (isUploadOpen()) renderPicker(pickerConfigs.upload, folders, true);
         if (isNewFolderOpen()) renderPicker(pickerConfigs.newFolder, folders, true);
-        if (isMoveOpen()) renderPicker(pickerConfigs.move, folders, true);
+        if (isMoveOpen()) renderPicker(pickerConfigs.move, currentTree ? [currentTree] : [], true);
       }
 
       function refreshOpenFileLocation() {
@@ -1923,6 +1955,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         closePopFrame(fileActionsOverlay, fileActionsFrame, fileActionsTrigger());
       }
 
+      function fileDownloadUrl(file) {
+        if (file.downloadUrl) return file.downloadUrl;
+        var mime = String(file.mimeType || '').toLowerCase();
+        var id = encodeURIComponent(file.id);
+        if (mime === 'application/vnd.google-apps.document') {
+          return 'https://docs.google.com/document/d/' + id + '/export?format=docx';
+        }
+        if (mime === 'application/vnd.google-apps.spreadsheet') {
+          return 'https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx';
+        }
+        if (mime === 'application/vnd.google-apps.presentation') {
+          return 'https://docs.google.com/presentation/d/' + id + '/export?format=pptx';
+        }
+        return 'https://drive.google.com/uc?export=download&id=' + id;
+      }
+
+      function fileViewerUrl(file) {
+        var mime = String(file.mimeType || '').toLowerCase();
+        var id = encodeURIComponent(file.id);
+        if (/google-apps\.document|msword|wordprocessingml|opendocument\.text/.test(mime) || file.type === 'word') {
+          return 'https://docs.google.com/document/d/' + id + '/edit';
+        }
+        if (/google-apps\.spreadsheet|spreadsheetml|application\/vnd\.ms-excel|text\/csv/.test(mime)) {
+          return 'https://docs.google.com/spreadsheets/d/' + id + '/edit';
+        }
+        if (/google-apps\.presentation|presentationml|application\/vnd\.ms-powerpoint/.test(mime)) {
+          return 'https://docs.google.com/presentation/d/' + id + '/edit';
+        }
+        return 'https://drive.google.com/file/d/' + id + '/preview';
+      }
+
+      function openFileViewer() {
+        var file = findFileInTree(currentTree, currentFileId);
+        if (!file) {
+          setFileActionStatus('Could not find the selected file in Drive.', true);
+          return;
+        }
+        if (fileViewerTitle) fileViewerTitle.textContent = file.name || 'File preview';
+        if (fileViewerFrame) {
+          fileViewerFrame.title = 'Preview of ' + (file.name || 'file');
+          fileViewerFrame.src = fileViewerUrl(file);
+        }
+        if (fileViewerDownloadBtn) {
+          fileViewerDownloadBtn.href = fileDownloadUrl(file);
+          fileViewerDownloadBtn.download = file.name || '';
+        }
+        if (fileViewerOverlay) {
+          fileViewerOverlay.classList.remove('hidden');
+          fileViewerOverlay.classList.add('flex');
+          fileViewerOverlay.setAttribute('aria-hidden', 'false');
+        }
+        closeFileActions();
+      }
+
+      function closeFileViewer() {
+        if (!fileViewerOverlay) return;
+        fileViewerOverlay.classList.add('hidden');
+        fileViewerOverlay.classList.remove('flex');
+        fileViewerOverlay.setAttribute('aria-hidden', 'true');
+        if (fileViewerFrame) fileViewerFrame.src = 'about:blank';
+      }
+
+      if (fileViewerBackdrop) fileViewerBackdrop.addEventListener('click', closeFileViewer);
+      if (closeFileViewerBtn) closeFileViewerBtn.addEventListener('click', closeFileViewer);
+
       function bindFileActionTriggers() {
         if (tbody && tbody._fileActionsBound) return;
         if (!tbody) return;
@@ -1945,6 +2042,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (locationPanel) { if (locationPanel._vrAnim) locationPanel._vrAnim.cancel(); locationPanel.hidden = true; }
           if (locationBtn) locationBtn.setAttribute('aria-expanded', 'false');
           if (locationChevron) locationChevron.style.transform = '';
+          setFileActionStatus('', false);
           renderLocationPath([], { loading: true });
           openPopFrame(fileActionsOverlay, fileActionsFrame, btn);
           fetchTree(true);
@@ -1954,28 +2052,102 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (closeFileActionsBtn) closeFileActionsBtn.addEventListener('click', closeFileActions);
       if (fileActionsBackdrop) fileActionsBackdrop.addEventListener('click', closeFileActions);
 
+      var openFileBtn = document.getElementById('action-open-btn');
+      var downloadFileBtn = document.getElementById('action-download-btn');
+      if (openFileBtn) openFileBtn.addEventListener('click', openFileViewer);
+      if (downloadFileBtn) {
+        downloadFileBtn.addEventListener('click', function () {
+          var file = findFileInTree(currentTree, currentFileId);
+          if (!file) {
+            setFileActionStatus('Could not find the selected file in Drive.', true);
+            return;
+          }
+          var link = document.createElement('a');
+          link.href = fileDownloadUrl(file);
+          link.download = file.name || '';
+          link.target = '_blank';
+          link.rel = 'noopener';
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          closeFileActions();
+        });
+      }
+
       var renameBtn = document.getElementById('action-rename-btn');
       var renameForm = document.getElementById('inline-rename-form');
       var renameInput = document.getElementById('rename-file-input');
       var cancelRenameBtn = document.getElementById('cancel-rename-btn');
       var saveRenameBtn = document.getElementById('save-rename-btn');
+      function setFileActionBusy(busy) {
+        activeFileMutation = busy;
+        [openFileBtn, downloadFileBtn, renameBtn, cancelRenameBtn, saveRenameBtn, moveBtn]
+          .forEach(function (button) {
+            if (button) button.disabled = busy;
+          });
+        if (renameInput) renameInput.disabled = busy;
+      }
       if (renameBtn && renameForm) {
         renameBtn.addEventListener('click', function () {
+          setFileActionStatus('', false);
           var willOpen = renameForm.hidden;
           verticalReveal(renameForm, willOpen, function () { if (willOpen && renameInput) { renameInput.focus(); renameInput.select(); } });
         });
       }
-      if (cancelRenameBtn && renameForm) cancelRenameBtn.addEventListener('click', function () { verticalReveal(renameForm, false); });
-      if (saveRenameBtn && renameForm && renameInput) {
-        saveRenameBtn.addEventListener('click', function () {
-          var next = renameInput.value.trim();
-          var row = findRowByFileId(currentFileId);
-          if (next && row) {
-            var nameEl = row.querySelector('td span[data-design-text-token="body-md"]');
-            if (nameEl) nameEl.textContent = next;
-            row.setAttribute('data-file-name', next.toLowerCase());
-          }
+      if (cancelRenameBtn && renameForm) {
+        cancelRenameBtn.addEventListener('click', function () {
+          setFileActionStatus('', false);
           verticalReveal(renameForm, false);
+        });
+      }
+      function handleFileRename() {
+        if (activeFileMutation) return;
+        var nextName = renameInput ? renameInput.value.trim() : '';
+        if (!nextName) {
+          setFileActionStatus('Please enter a file name.', true);
+          if (renameInput) renameInput.focus();
+          return;
+        }
+        if (!currentFileId) {
+          setFileActionStatus('Select a file to rename.', true);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          setFileActionStatus('Google Apps Script backend is unavailable.', true);
+          return;
+        }
+
+        var fileId = currentFileId;
+        setFileActionBusy(true);
+        setFileActionStatus('Renaming file...', false);
+        google.script.run
+          .withSuccessHandler(function (updatedFile) {
+            setFileActionBusy(false);
+            setFileActionStatus('', false);
+            var file = findFileInTree(currentTree, fileId);
+            if (file && updatedFile && updatedFile.name) {
+              file.name = updatedFile.name;
+              renderCurrentView();
+            }
+            if (renameForm) renameForm.hidden = true;
+            closeFileActions();
+            fetchTree(true, function (refreshError) {
+              if (refreshError) {
+                showLoadError('File was renamed in Drive, but the DMS view could not be refreshed: ' +
+                  (refreshError.message || String(refreshError)));
+              }
+            });
+          })
+          .withFailureHandler(function (err) {
+            setFileActionBusy(false);
+            setFileActionStatus('Could not rename file: ' + (err && err.message ? err.message : String(err)), true);
+          })
+          .renameFile(fileId, nextName);
+      }
+      if (renameForm) {
+        renameForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          handleFileRename();
         });
       }
 
@@ -2009,8 +2181,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (moveBtn) {
         moveBtn.addEventListener('click', function (e) {
           e.stopPropagation();
+          setMoveStatus('', false);
           resetPicker(pickerConfigs.move);
-          renderPicker(pickerConfigs.move, (currentTree && currentTree.folders) || [], false);
+          renderPicker(pickerConfigs.move, currentTree ? [currentTree] : [], false);
           openPopFrame(moveOverlay, moveFrame, moveBtn);
           fetchTree(true);
           syncRefreshTimer();
@@ -2018,7 +2191,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       if (closeMoveBtn) closeMoveBtn.addEventListener('click', closeMove);
       if (cancelMoveBtn) cancelMoveBtn.addEventListener('click', closeMove);
-      if (confirmMoveBtn) confirmMoveBtn.addEventListener('click', closeMove);
+      function handleMoveFile() {
+        if (activeFileMutation) return;
+        var destinationId = pickerConfigs.move.selectedId;
+        if (!currentFileId) {
+          setMoveStatus('Select a file to move.', true);
+          return;
+        }
+        if (!destinationId) {
+          setMoveStatus('Please select a destination folder.', true);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          setMoveStatus('Google Apps Script backend is unavailable.', true);
+          return;
+        }
+
+        var fileId = currentFileId;
+        setFileActionBusy(true);
+        if (confirmMoveBtn) confirmMoveBtn.disabled = true;
+        if (cancelMoveBtn) cancelMoveBtn.disabled = true;
+        if (closeMoveBtn) closeMoveBtn.disabled = true;
+        setMoveStatus('Moving file...', false);
+        google.script.run
+          .withSuccessHandler(function (result) {
+            setFileActionBusy(false);
+            if (confirmMoveBtn) confirmMoveBtn.disabled = false;
+            if (cancelMoveBtn) cancelMoveBtn.disabled = false;
+            if (closeMoveBtn) closeMoveBtn.disabled = false;
+            if (result && !result.moved) {
+              setMoveStatus('This file is already in that folder.', false);
+              return;
+            }
+            setMoveStatus('', false);
+            closeMove();
+            closeFileActions();
+            fetchTree(true, function (refreshError) {
+              if (refreshError) {
+                showLoadError('File was moved in Drive, but the DMS view could not be refreshed: ' +
+                  (refreshError.message || String(refreshError)));
+              }
+            });
+          })
+          .withFailureHandler(function (err) {
+            setFileActionBusy(false);
+            if (confirmMoveBtn) confirmMoveBtn.disabled = false;
+            if (cancelMoveBtn) cancelMoveBtn.disabled = false;
+            if (closeMoveBtn) closeMoveBtn.disabled = false;
+            setMoveStatus('Could not move file: ' + (err && err.message ? err.message : String(err)), true);
+          })
+          .moveFile(fileId, destinationId);
+      }
+      if (confirmMoveBtn) confirmMoveBtn.addEventListener('click', handleMoveFile);
       if (moveBackdrop) moveBackdrop.addEventListener('click', closeMove);
 
       // New Folder defaults to the current folder, or the shared-drive root from the home view.
@@ -2504,6 +2728,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           closeFilterMenus();
           closeMove();
           closeFileActions();
+          closeFileViewer();
           closeFolderActions();
           closeNewFolder();
           closeUploadFrame();

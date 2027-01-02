@@ -32,7 +32,7 @@ function listChildren_(folderId) {
   do {
     const params = {
       q: "'" + escapeQueryValue_(folderId) + "' in parents and trashed = false",
-      fields: 'nextPageToken, files(id, name, mimeType, webViewLink, size, modifiedTime, properties, owners(emailAddress), trashed)',
+      fields: 'nextPageToken, files(id, name, mimeType, webViewLink, webContentLink, size, modifiedTime, properties, owners(emailAddress), trashed)',
       pageSize: 1000,
       supportsAllDrives: true,
       includeItemsFromAllDrives: true
@@ -82,6 +82,8 @@ function buildNode_(folderId, folderName, path, ancestors) {
       id: f.id,
       name: f.name,
       url: f.webViewLink || '',
+      downloadUrl: f.webContentLink || '',
+      mimeType: f.mimeType || '',
       type: type_(f.mimeType),
       size: f.size ? Number(f.size) : null,
       modified: f.modifiedTime || null,
@@ -232,6 +234,58 @@ function renameFolder(folderId, name) {
     { fields: 'id, name, parents', supportsAllDrives: true }
   );
   return { id: updated.id, name: updated.name, parents: updated.parents || [] };
+}
+
+function getFileInRoot_(fileId) {
+  const id = String(fileId || '').trim();
+  if (!id) throw new Error('File ID is required');
+  const file = Drive.Files.get(id, {
+    fields: 'id, name, mimeType, trashed, parents',
+    supportsAllDrives: true
+  });
+  if (!file || file.trashed || file.mimeType === 'application/vnd.google-apps.folder') {
+    throw new Error('File not found or not allowed');
+  }
+  const location = getFileLocation(id);
+  if (!location.found || !location.inRoot) throw new Error('File not found or not allowed');
+  return file;
+}
+
+function renameFile(fileId, name) {
+  const cleanName = String(name || '').trim();
+  if (!cleanName) throw new Error('File name is required');
+  const file = getFileInRoot_(fileId);
+  const updated = Drive.Files.update(
+    { name: cleanName },
+    file.id,
+    null,
+    { fields: 'id, name, parents', supportsAllDrives: true }
+  );
+  return { id: updated.id, name: updated.name, parents: updated.parents || [] };
+}
+
+function moveFile(fileId, destinationFolderId) {
+  const targetId = String(destinationFolderId || '').trim();
+  if (!targetId || !folderExistsInRoot_(targetId)) throw new Error('Destination folder not found or not allowed');
+  const file = getFileInRoot_(fileId);
+  const oldParents = file.parents || [];
+  if (oldParents.indexOf(targetId) !== -1) {
+    return { id: file.id, name: file.name, parentId: targetId, moved: false };
+  }
+  if (!oldParents.length) throw new Error('File has no current parent folder');
+
+  const updated = Drive.Files.update(
+    {},
+    file.id,
+    null,
+    {
+      addParents: targetId,
+      removeParents: oldParents.join(','),
+      fields: 'id, name, parents',
+      supportsAllDrives: true
+    }
+  );
+  return { id: updated.id, name: updated.name, parentId: targetId, moved: true };
 }
 
 function downloadDriveBlob_(url, fileName) {
