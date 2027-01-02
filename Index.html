@@ -1,7 +1,7 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shared Drive â€” Workspace Portal</title>
+  <title>Shared Drive Ã¢â‚¬â€ Workspace Portal</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -230,7 +230,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Page Header & View Controls -->
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
-            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Shared Team Drive</h1>
+            <button id="back-to-previous-frame-btn" type="button" hidden aria-label="Go back to the previous folder" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Back</span>
+            </button>
+            <h1 id="main-view-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Shared Team Drive</h1>
+            <nav id="folder-breadcrumb" hidden aria-label="Folder path" class="flex items-center gap-gutter-xs min-w-0"></nav>
             
           </div>
 
@@ -266,33 +271,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- Pill-shaped Drive Filter Chips (Type & People) -->
             <div class="flex flex-wrap items-center gap-gutter-sm">
               <div class="relative">
-                <button id="type-filter-btn" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  <span id="type-filter-label" data-design-text-token="label-lg" class="font-label text-label-lg">All Types</span>
+                <button id="type-filter-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+                  <span id="type-filter-label" data-design-text-token="label-lg" class="font-label text-label-lg">All Folders</span>
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_drop_down</span>
                 </button>
-                <div id="type-filter-menu" hidden role="listbox" aria-label="Filter by type" class="absolute left-0 top-full mt-gutter-xs z-40 w-52 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-xs flex flex-col gap-0.5">
-                  <button type="button" data-type-filter="All Types" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">All Types</button>
-                  <button type="button" data-type-filter="Word Documents" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Word Documents</button>
-                  <button type="button" data-type-filter="PDF's" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">PDF's</button>
-                  <button type="button" data-type-filter="Photos" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Photos</button>
-                  <button type="button" data-type-filter="Videos" class="type-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Videos</button>
+                <div id="type-filter-menu" hidden role="listbox" aria-label="Filter by folder" class="absolute left-0 top-full mt-gutter-xs z-40 w-72 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-xs flex flex-col">
+                  <button type="button" data-folder-filter="All Folders" aria-selected="true" class="folder-filter-all-option shrink-0 text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">All Folders</button>
+                  <div id="folder-filter-options" class="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden border-t border-light-outline-variant mt-gutter-xs pt-gutter-xs" style="max-height:172px;"></div>
                 </div>
               </div>
               <div class="relative">
                 <button id="people-filter-btn" type="button" aria-expanded="false" aria-haspopup="listbox" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-lg transition-colors duration-state-change cursor-pointer">
-                  <span id="people-filter-label" data-design-text-token="label-lg" class="font-label text-label-lg">All People</span>
+                  <span id="people-filter-label" data-design-text-token="label-lg" class="font-label text-label-lg max-w-[180px] truncate">All People</span>
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_drop_down</span>
                 </button>
                 <div id="people-filter-menu" hidden role="listbox" aria-label="Filter by people" class="absolute left-0 top-full mt-gutter-xs z-40 w-56 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-xs flex flex-col">
-                  <button type="button" data-person-filter="All People" class="people-filter-option shrink-0 text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">All People</button>
-                  <div id="people-filter-list" class="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden border-t border-light-outline-variant mt-gutter-xs pt-gutter-xs" style="max-height:172px;">
-                    <button type="button" data-person-filter="Maya Lin" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Maya Lin</button>
-                    <button type="button" data-person-filter="Daniel Park" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Daniel Park</button>
-                    <button type="button" data-person-filter="Elena Vance" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Elena Vance</button>
-                    <button type="button" data-person-filter="Priya Nair" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Priya Nair</button>
-                    <button type="button" data-person-filter="Alex Rivera" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Alex Rivera</button>
-                    <button type="button" data-person-filter="Samir Patel" class="people-filter-option text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Samir Patel</button>
-                  </div>
+                  <button type="button" data-person-filter="All People" aria-selected="true" class="people-filter-option shrink-0 text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">All People</button>
+                  <div id="people-filter-list" class="flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden border-t border-light-outline-variant mt-gutter-xs pt-gutter-xs" style="max-height:172px;"></div>
                 </div>
               </div>
             </div>
@@ -315,43 +310,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="label-md" class="font-label text-label-md">New folder</span>
             </button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Client Deliverables</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Q4 Finance Audits</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">HR Onboarding</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-            <div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Engineering Specs</span>
-              </div>
-              <button type="button" aria-label="Folder actions" class="folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span></button>
-            </div>
-          </div>
+          <div id="folders-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md"></div>
         </section>
 
         <!-- Files Table -->
         <section aria-label="Files" class="flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
             <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Files</h2>
-            <span id="file-count-badge" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6 items</span>
+            <span id="file-count-badge" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 items</span>
           </div>
 
           <!-- COMPONENT: table-interactive -->
@@ -363,7 +329,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span data-design-text-token="label-md" class="font-label text-label-md">Name</span>
                   </th>
                   <th scope="col" aria-sort="none" class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-label">
-                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded By</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Uploaded by</span>
                   </th>
                   <th scope="col" aria-sort="none" class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-label">
                     <span data-design-text-token="label-md" class="font-label text-label-md">Role</span>
@@ -380,168 +346,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </tr>
               </thead>
               <tbody id="drive-files-tbody" class="divide-y divide-light-outline-variant">
-                <tr data-file-name="Q4_Client_Onboarding_Tracker.gsheet client onboarding tracker" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">table_chart</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Q4_Client_Onboarding_Tracker.gsheet</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Maya Lin</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-system-border bg-role-system-bg text-role-system-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">System Admin</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 28, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">420 KB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Workspace_Migration_Runbook.gdoc migration runbook" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">description</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Workspace_Migration_Runbook.gdoc</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Daniel Park</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-security-border bg-role-security-bg text-role-security-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Security Admin</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 27, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">1.4 MB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="2026_Vendor_Compliance_Audit.pdf compliance audit pdf" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">picture_as_pdf</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">2026_Vendor_Compliance_Audit.pdf</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Elena Vance</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-thirdparty-border bg-role-thirdparty-bg text-role-thirdparty-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Third Party</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 23, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">3.8 MB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Apps_Script_Portal_Deck.gslides slides presentation" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">slideshow</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Apps_Script_Portal_Deck.gslides</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Priya Nair</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-lecturer-border bg-role-lecturer-bg text-role-lecturer-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Lecturer</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 19, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">6.1 MB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Finance_Audit_Export_Q4.csv finance csv" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">csv</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Finance_Audit_Export_Q4.csv</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Alex Rivera</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-student-border bg-role-student-bg text-role-student-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">Student</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 15, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">890 KB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
-                <tr data-file-name="Engineering_API_Contract_v3.gdoc api spec" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface font-body">
-                    <div class="flex items-center gap-gutter-sm">
-                      <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">description</span>
-                      <span data-design-text-token="body-md" class="font-body text-body-md">Engineering_API_Contract_v3.gdoc</span>
-                    </div>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Samir Patel</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md">
-                    <span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full border border-role-system-border bg-role-system-bg text-role-system-text whitespace-nowrap">
-                      <span data-design-text-token="label-md" class="font-label text-label-md">System Admin</span>
-                    </span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Dec 11, 2026</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums">
-                    <span data-design-text-token="body-md" class="font-body text-body-md">760 KB</span>
-                  </td>
-                  <td class="py-gutter-sm px-gutter-md text-right">
-                    <button type="button" aria-label="More actions" class="file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer">
-                      <span class="material-symbols-outlined text-[18px]">more_vert</span>
-                    </button>
-                  </td>
-                </tr>
               </tbody>
             </table>
           </div>
@@ -584,7 +388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <form id="inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
           <label for="rename-file-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New file name</label>
-          <input id="rename-file-input" type="text" value="Q4_Client_Onboarding_Tracker.gsheet" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
+          <input id="rename-file-input" type="text" value="" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
           <div class="flex items-center justify-end gap-gutter-xs">
             <button id="cancel-rename-btn" type="button" class="px-gutter-md py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-high cursor-pointer">
               <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
@@ -614,31 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div id="location-tree-panel" hidden class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
           <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant mb-0.5">File location</span>
-
-          <div class="flex items-center gap-1.5 py-0.5 text-light-on-surface">
-            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Client Deliverables</span>
-          </div>
-
-          <div class="flex items-center gap-1.5 pl-3 py-0.5 text-light-on-surface">
-            <span class="inline-block w-2.5 h-3 border-l border-b border-light-outline rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
-            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">2026 Proposals</span>
-          </div>
-
-          <div class="flex items-center gap-1.5 pl-7 py-0.5 text-light-on-surface">
-            <span class="inline-block w-2.5 h-3 border-l border-b border-light-outline rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
-            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Enterprise</span>
-          </div>
-
-          <div class="flex items-center gap-1.5 pl-11 py-0.5">
-            <span class="inline-block w-2.5 h-3 border-l border-b border-light-primary rounded-bl-[2px] -mt-1.5 shrink-0" aria-hidden="true"></span>
-            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
-              <span class="material-symbols-outlined text-[15px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder_open</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Q4</span>
-            </div>
-          </div>
+          <div id="location-tree-content" class="flex flex-col gap-1 overflow-x-auto"></div>
         </div>
       </div>
 
@@ -663,29 +443,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="close-move-frame-btn" type="button" aria-label="Close" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
       </header>
       <div class="p-gutter-sm max-h-[320px] overflow-y-auto">
-        <div id="move-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-gutter-xs">
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" data-move-toggle="move-sub-client" aria-expanded="true" aria-label="Toggle Client Deliverables subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
-              <button type="button" data-move-folder="Client Deliverables" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Client Deliverables</span></span></button>
-            </div>
-            <div id="move-sub-client" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-gutter-xs">
-              <button type="button" data-move-folder="Client Deliverables / 2026 Proposals" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">2026 Proposals</span></span></button>
-              <button type="button" data-move-folder="Client Deliverables / Signed Contracts" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Signed Contracts</span></span><span class="move-check-icon material-symbols-outlined text-[18px]" aria-hidden="true">check</span></button>
-            </div>
-          </div>
-          <div class="flex flex-col gap-gutter-xs">
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" data-move-toggle="move-sub-finance" aria-expanded="true" aria-label="Toggle Q4 Finance Audits subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
-              <button type="button" data-move-folder="Q4 Finance Audits" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Q4 Finance Audits</span></span></button>
-            </div>
-            <div id="move-sub-finance" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-gutter-xs">
-              <button type="button" data-move-folder="Q4 Finance Audits / Vendor Invoices" class="move-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Vendor Invoices</span></span></button>
-            </div>
-          </div>
-          <div class="flex items-center gap-gutter-xs"><button type="button" aria-label="HR Onboarding has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button><button type="button" data-move-folder="HR Onboarding" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">HR Onboarding</span></span></button></div>
-          <div class="flex items-center gap-gutter-xs"><button type="button" aria-label="Engineering Specs has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button><button type="button" data-move-folder="Engineering Specs" class="move-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-gutter-sm rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Engineering Specs</span></span></button></div>
-        </div>
+        <div id="move-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5"></div>
       </div>
       <footer class="flex items-center justify-end gap-gutter-sm px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
         <button id="cancel-move-frame-btn" type="button" class="px-gutter-md py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high cursor-pointer"><span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span></button>
@@ -769,84 +527,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Destination folder</span>
           </div>
 
-          <div id="standalone-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden" style="height:252px; min-height:252px; max-height:252px;">
-            <!-- Parent Folder: Client Deliverables (Expanded with Subfolders) -->
-            <div class="flex flex-col gap-0.5">
-              <div class="flex items-center gap-gutter-xs">
-                <button type="button" data-toggle-subfolders="sub-client-deliverables" aria-expanded="true" aria-label="Toggle Client Deliverables subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0">
-                  <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
-                </button>
-                <button type="button" data-folder="Client Deliverables" class="standalone-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                  <span class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Client Deliverables</span>
-                  </span>
-                </button>
-              </div>
-              <!-- Nested Subfolders -->
-              <div id="sub-client-deliverables" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-0.5">
-                <button type="button" data-folder="Client Deliverables / 2026 Proposals" class="standalone-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                  <span class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md">2026 Proposals</span>
-                  </span>
-                </button>
-                <button type="button" data-folder="Client Deliverables / Signed Contracts" class="standalone-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                  <span class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Signed Contracts</span>
-                  </span>
-                </button>
-              </div>
+          <div id="standalone-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden" style="height:252px; min-height:252px; max-height:252px;"></div>
+          <div id="upload-progress-wrap" hidden class="mt-1">
+            <div class="flex items-center justify-between gap-gutter-sm mb-1">
+              <p id="upload-status-msg" class="font-body text-body-sm text-light-on-surface-variant m-0"></p>
+              <span id="upload-percent-label" class="font-label text-label-md text-light-on-surface-variant tabular-nums">0%</span>
             </div>
-
-            <!-- Parent Folder: Q4 Finance Audits (Expanded with Subfolder) -->
-            <div class="flex flex-col gap-0.5">
-              <div class="flex items-center gap-gutter-xs">
-                <button type="button" data-toggle-subfolders="sub-finance-audits" aria-expanded="true" aria-label="Toggle Q4 Finance Audits subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0">
-                  <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
-                </button>
-                <button type="button" data-folder="Q4 Finance Audits" class="standalone-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                  <span class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Q4 Finance Audits</span>
-                  </span>
-                </button>
-              </div>
-              <div id="sub-finance-audits" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-0.5">
-                <button type="button" data-folder="Q4 Finance Audits / Vendor Invoices" class="standalone-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                  <span class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                    <span data-design-text-token="body-md" class="font-body text-body-md">Vendor Invoices</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Top-level Folder: HR Onboarding -->
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" aria-label="HR Onboarding has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50">
-                <span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span>
-              </button>
-              <button type="button" data-folder="HR Onboarding" class="standalone-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                <span class="flex items-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md">HR Onboarding</span>
-                </span>
-              </button>
-            </div>
-
-            <!-- Top-level Folder: Engineering Specs -->
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" aria-label="Engineering Specs has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50">
-                <span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span>
-              </button>
-              <button type="button" data-folder="Engineering Specs" class="standalone-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer">
-                <span class="flex items-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span>
-                  <span data-design-text-token="body-md" class="font-body text-body-md">Engineering Specs</span>
-                </span>
-              </button>
+            <div class="h-1.5 w-full rounded-full bg-light-surface-container-high overflow-hidden" aria-hidden="true">
+              <div id="upload-progress-bar" class="h-full rounded-full bg-light-primary transition-[width] duration-150 ease-linear" style="width:0%"></div>
             </div>
           </div>
         </div>
@@ -856,7 +544,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="cancel-upload-frame-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label hover:bg-light-surface-container-low cursor-pointer">
           <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
         </button>
-        <button id="confirm-upload-frame-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container cursor-pointer">
+        <button id="confirm-upload-frame-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-light-primary cursor-pointer">
           <span data-design-text-token="label-lg" class="font-label text-label-lg">Upload file</span>
         </button>
       </footer>
@@ -885,42 +573,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-xs min-h-0">
           <div class="flex items-center justify-between gap-gutter-sm">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Location</span>
-            <span id="new-folder-location-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Shared Team Drive</span>
+            <span id="new-folder-location-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Shared Team Drive (root)</span>
           </div>
-          <input type="hidden" id="new-folder-parent" value="Shared Team Drive">
-          <div id="new-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden" style="max-height:220px;">
-            <button type="button" data-new-folder="Shared Team Drive" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT bg-light-secondary-container text-light-on-secondary-container text-left cursor-pointer">
-              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Shared Team Drive</span></span>
-              <span class="new-folder-check-icon material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
-            </button>
-            <div class="flex flex-col gap-0.5">
-              <div class="flex items-center gap-gutter-xs">
-                <button type="button" data-new-folder-toggle="new-sub-client-deliverables" aria-expanded="true" aria-label="Toggle Client Deliverables subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
-                <button type="button" data-new-folder="Client Deliverables" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Client Deliverables</span></span></button>
-              </div>
-              <div id="new-sub-client-deliverables" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-0.5">
-                <button type="button" data-new-folder="Client Deliverables / 2026 Proposals" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">2026 Proposals</span></span></button>
-                <button type="button" data-new-folder="Client Deliverables / Signed Contracts" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Signed Contracts</span></span></button>
-              </div>
-            </div>
-            <div class="flex flex-col gap-0.5">
-              <div class="flex items-center gap-gutter-xs">
-                <button type="button" data-new-folder-toggle="new-sub-finance" aria-expanded="true" aria-label="Toggle Q4 Finance Audits subfolders" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low cursor-pointer shrink-0"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span></button>
-                <button type="button" data-new-folder="Q4 Finance Audits" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Q4 Finance Audits</span></span></button>
-              </div>
-              <div id="new-sub-finance" class="ml-gutter-lg pl-gutter-sm border-l border-light-outline-variant flex flex-col gap-0.5">
-                <button type="button" data-new-folder="Q4 Finance Audits / Vendor Invoices" class="new-folder-btn flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Vendor Invoices</span></span></button>
-              </div>
-            </div>
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" aria-label="HR Onboarding has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button>
-              <button type="button" data-new-folder="HR Onboarding" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">HR Onboarding</span></span></button>
-            </div>
-            <div class="flex items-center gap-gutter-xs">
-              <button type="button" aria-label="Engineering Specs has no subfolders" disabled class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50"><span class="material-symbols-outlined text-[18px]">keyboard_arrow_right</span></button>
-              <button type="button" data-new-folder="Engineering Specs" class="new-folder-btn flex-1 flex items-center justify-between px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-light-on-surface text-left cursor-pointer"><span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">folder</span><span data-design-text-token="body-md" class="font-body text-body-md">Engineering Specs</span></span></button>
-            </div>
-          </div>
+          <input type="hidden" id="new-folder-parent" value="">
+          <div id="new-folder-tree" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col gap-0.5 overflow-y-auto overflow-x-hidden" style="max-height:220px;"></div>
+          <p id="new-folder-status-msg" hidden class="font-body text-body-sm text-light-on-surface-variant mt-1"></p>
         </div>
       </form>
       <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
@@ -959,37 +616,413 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
   <script>
     (function () {
+      var CHUNK = 5 * 1024 * 1024; // must match Code.js
+      var TEMP_MAIN_LABEL = 'temp. main';
+      var REFRESH_INTERVAL_MS = 4000;
+
       var specificSearch = document.getElementById('specific-file-search');
       var tbody = document.getElementById('drive-files-tbody');
       var countBadge = document.getElementById('file-count-badge');
+      var foldersGrid = document.getElementById('folders-grid');
+      var allFiles = [];
+      var currentTree = null;
+      var isTreeFetching = false;
+      var treeCallbacks = [];
+      var refreshTimer = null;
+      var locationRequestSeq = 0;
+      var activeUpload = false;
+      var activeCreateFolder = false;
+      var selectedFolderIds = new Set();
+      var selectedPersonFilter = 'All People';
+      var currentViewFolderId = null;
+
+      var TYPE_ICONS = {
+        pdf: { icon: 'picture_as_pdf', cls: 'text-light-error' },
+        word: { icon: 'description', cls: 'text-light-primary' },
+        sheets: { icon: 'table_chart', cls: 'text-success' },
+        csv: { icon: 'csv', cls: 'text-success' },
+        slides: { icon: 'slideshow', cls: 'text-warning' }
+      };
+      var GENERIC_ICON = { icon: 'insert_drive_file', cls: 'text-light-on-surface-variant' };
+
+      var uploadStatusEl = document.getElementById('upload-status-msg');
+      var uploadProgressWrap = document.getElementById('upload-progress-wrap');
+      var uploadProgressBar = document.getElementById('upload-progress-bar');
+      var uploadPercentLabel = document.getElementById('upload-percent-label');
+      var newFolderStatusEl = document.getElementById('new-folder-status-msg');
+      var mainViewTitle = document.getElementById('main-view-title');
+      var backToPreviousFrameBtn = document.getElementById('back-to-previous-frame-btn');
+      var folderBreadcrumb = document.getElementById('folder-breadcrumb');
+
+      function setStatusMessage(el, message, isError) {
+        if (!el) return;
+        if (!message) {
+          el.textContent = '';
+          el.hidden = true;
+          return;
+        }
+        el.hidden = false;
+        el.textContent = message;
+        el.classList.remove('text-light-error', 'text-light-on-surface-variant', 'text-success');
+        el.classList.add(isError ? 'text-light-error' : 'text-light-on-surface-variant');
+      }
+      function setUploadStatus(msg, isError) {
+        if (uploadProgressWrap) {
+          var hasMsg = !!msg;
+          var uploading = !isError && typeof msg === 'string' && msg.indexOf('Uploading...') === 0;
+          uploadProgressWrap.hidden = !hasMsg;
+          if (uploadProgressBar && uploadProgressBar.parentElement) uploadProgressBar.parentElement.style.display = uploading ? '' : 'none';
+          if (uploadPercentLabel) uploadPercentLabel.style.display = uploading ? '' : 'none';
+        }
+        setStatusMessage(uploadStatusEl, msg, isError);
+      }
+      function setNewFolderStatus(msg, isError) { setStatusMessage(newFolderStatusEl, msg, isError); }
+
+      function updateUploadSubmitState() {
+        if (!confirmBtn) return;
+        var hasFile = !!(fileInput && fileInput.files && fileInput.files[0]);
+        var hasFolder = !!pickerConfigs.upload.selectedId;
+        confirmBtn.disabled = activeUpload || !hasFile || !hasFolder;
+      }
+
+      function formatSize(bytes) {
+        if (bytes === null || bytes === undefined || bytes === '' || isNaN(Number(bytes))) return '\u2014';
+        var n = Number(bytes);
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1).replace(/\.0$/, '') + ' KB';
+        if (n < 1024 * 1024 * 1024) return (n / (1024 * 1024)).toFixed(1).replace(/\.0$/, '') + ' MB';
+        return (n / (1024 * 1024 * 1024)).toFixed(1).replace(/\.0$/, '') + ' GB';
+      }
+      function formatModified(value) {
+        if (!value) return '\u2014';
+        var d = new Date(value);
+        if (isNaN(d.getTime())) return String(value);
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      }
+      function setCount(n) {
+        if (countBadge) countBadge.textContent = n + (n === 1 ? ' item' : ' items');
+      }
+      function applySearch() {
+        var q = specificSearch ? specificSearch.value.trim().toLowerCase() : '';
+        var personFilter = selectedPersonFilter === 'All People' ? '' : selectedPersonFilter;
+        var rows = tbody ? tbody.querySelectorAll('tr[data-file-id]') : [];
+        var visible = 0;
+        rows.forEach(function (row) {
+          var name = (row.getAttribute('data-file-name') || '').toLowerCase();
+          var matchQuery = !q || name.indexOf(q) !== -1;
+          var folderIds = (row.getAttribute('data-file-folder-ids') || '').split(',');
+          var matchFolder = selectedFolderIds.size === 0 || folderIds.some(function (id) {
+            return selectedFolderIds.has(id);
+          });
+          var matchPerson = !personFilter || row.getAttribute('data-file-person') === personFilter;
+          var match = matchQuery && matchFolder && matchPerson;
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        setCount(visible);
+      }
 
       if (specificSearch && tbody) {
-        specificSearch.addEventListener('input', function () {
-          var q = specificSearch.value.trim().toLowerCase();
-          var rows = tbody.querySelectorAll('tr');
-          var visible = 0;
-          rows.forEach(function (row) {
-            var name = (row.getAttribute('data-file-name') || '').toLowerCase();
-            var match = !q || name.indexOf(q) !== -1;
-            row.hidden = !match;
-            if (match) visible += 1;
-          });
-          if (countBadge) {
-            countBadge.textContent = visible + (visible === 1 ? ' item' : ' items');
-          }
+        specificSearch.addEventListener('input', applySearch);
+      }
+
+      function findRowByFileId(id) {
+        if (!tbody || !id) return null;
+        var rows = tbody.querySelectorAll('tr[data-file-id]');
+        for (var i = 0; i < rows.length; i += 1) {
+          if (rows[i].getAttribute('data-file-id') === id) return rows[i];
+        }
+        return null;
+      }
+
+      function findCardByFolderId(id) {
+        if (!foldersGrid || !id) return null;
+        var cards = foldersGrid.querySelectorAll('.folder-card[data-folder-id]');
+        for (var i = 0; i < cards.length; i += 1) {
+          if (cards[i].getAttribute('data-folder-id') === id) return cards[i];
+        }
+        return null;
+      }
+
+      function findFileInTree(node, fileId) {
+        if (!node || !fileId) return null;
+        var files = node.files || [];
+        for (var i = 0; i < files.length; i += 1) {
+          if (files[i].id === fileId) return files[i];
+        }
+        var subs = node.folders || [];
+        for (var j = 0; j < subs.length; j += 1) {
+          var found = findFileInTree(subs[j], fileId);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function renderFolders(folders) {
+        if (!foldersGrid) return;
+        foldersGrid.textContent = '';
+        (folders || []).forEach(function (folder) {
+          var card = document.createElement('div');
+          card.className = 'folder-card flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer';
+          card.setAttribute('data-folder-id', folder.id);
+          var left = document.createElement('div');
+          left.className = 'flex items-center gap-gutter-sm min-w-0';
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[22px] text-light-on-surface-variant';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = 'folder';
+          var name = document.createElement('span');
+          name.className = 'font-label text-label-lg text-light-on-surface truncate';
+          name.setAttribute('data-design-text-token', 'label-lg');
+          name.textContent = folder.name || '';
+          left.appendChild(icon);
+          left.appendChild(name);
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'Folder actions');
+          btn.className = 'folder-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer';
+          var more = document.createElement('span');
+          more.className = 'material-symbols-outlined text-[18px]';
+          more.setAttribute('aria-hidden', 'true');
+          more.textContent = 'more_vert';
+          btn.appendChild(more);
+          card.appendChild(left);
+          card.appendChild(btn);
+          foldersGrid.appendChild(card);
         });
       }
 
-      var overlay = document.getElementById('upload-overlay');
-      var frame = document.getElementById('upload-frame');
-      var openBtn = document.getElementById('open-upload-modal-btn');
-      var closeBtn = document.getElementById('close-upload-frame-btn');
-      var cancelBtn = document.getElementById('cancel-upload-frame-btn');
-      var confirmBtn = document.getElementById('confirm-upload-frame-btn');
-      var backdrop = document.getElementById('upload-backdrop');
+      function renderFiles(files) {
+        if (!tbody) return;
+        tbody.textContent = '';
+        allFiles = (files || []).slice();
+        allFiles.forEach(function (file) {
+          var tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+          tr.setAttribute('data-file-id', file.id || '');
+          tr.setAttribute('data-file-name', String(file.name || '').toLowerCase());
+          tr.setAttribute('data-file-type', file.type || 'other');
+          tr.setAttribute('data-file-person', file.person || '');
+          tr.setAttribute('data-file-folder-ids', [file.folderId].concat((file.path || []).map(function (segment) {
+            return segment.id;
+          })).filter(Boolean).join(','));
+          if (file.url) tr.setAttribute('data-file-url', file.url);
+
+          var tdName = document.createElement('td');
+          tdName.className = 'py-gutter-sm px-gutter-md text-light-on-surface font-body';
+          var nameWrap = document.createElement('div');
+          nameWrap.className = 'flex items-center gap-gutter-sm';
+          var spec = TYPE_ICONS[file.type] || GENERIC_ICON;
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[20px] ' + spec.cls;
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = spec.icon;
+          var name = document.createElement('span');
+          name.className = 'font-body text-body-md';
+          name.setAttribute('data-design-text-token', 'body-md');
+          name.textContent = file.name || '';
+          nameWrap.appendChild(icon);
+          nameWrap.appendChild(name);
+          tdName.appendChild(nameWrap);
+          tr.appendChild(tdName);
+
+          var tdPerson = document.createElement('td');
+          tdPerson.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body';
+          var person = document.createElement('span');
+          person.className = 'block font-body text-body-md';
+          person.setAttribute('data-design-text-token', 'body-md');
+          person.textContent = file.person || 'Unknown';
+          tdPerson.appendChild(person);
+          tr.appendChild(tdPerson);
+
+          var tdRole = document.createElement('td');
+          tdRole.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body';
+          var role = document.createElement('span');
+          role.className = 'font-body text-body-md';
+          role.setAttribute('data-design-text-token', 'body-md');
+          role.textContent = '\u2014';
+          tdRole.appendChild(role);
+          tr.appendChild(tdRole);
+
+          var tdDate = document.createElement('td');
+          tdDate.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums';
+          var date = document.createElement('span');
+          date.className = 'font-body text-body-md';
+          date.setAttribute('data-design-text-token', 'body-md');
+          date.textContent = formatModified(file.modified);
+          tdDate.appendChild(date);
+          tr.appendChild(tdDate);
+
+          var tdSize = document.createElement('td');
+          tdSize.className = 'py-gutter-sm px-gutter-md text-light-on-surface-variant font-body tabular-nums';
+          var size = document.createElement('span');
+          size.className = 'font-body text-body-md';
+          size.setAttribute('data-design-text-token', 'body-md');
+          size.textContent = formatSize(file.size);
+          tdSize.appendChild(size);
+          tr.appendChild(tdSize);
+
+          var tdActions = document.createElement('td');
+          tdActions.className = 'py-gutter-sm px-gutter-md text-right';
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'More actions');
+          btn.className = 'file-action-trigger inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high cursor-pointer';
+          var more = document.createElement('span');
+          more.className = 'material-symbols-outlined text-[18px]';
+          more.textContent = 'more_vert';
+          btn.appendChild(more);
+          tdActions.appendChild(btn);
+          tr.appendChild(tdActions);
+
+          tbody.appendChild(tr);
+        });
+        bindFileActionTriggers();
+        renderPeopleFilterOptions();
+        applySearch();
+      }
+
+      function showLoadError(message) {
+        if (tbody) {
+          tbody.textContent = '';
+          var tr = document.createElement('tr');
+          var td = document.createElement('td');
+          td.colSpan = 6;
+          td.className = 'py-gutter-lg px-gutter-md text-center font-body text-body-md text-light-error';
+          td.textContent = message;
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        }
+        setCount(0);
+      }
+
+      function flattenFiles(node) {
+        var out = [];
+        (node.files || []).forEach(function (f) { out.push(f); });
+        (node.folders || []).forEach(function (child) {
+          flattenFiles(child).forEach(function (f) { out.push(f); });
+        });
+        return out;
+      }
+
+      function findFolderNodeById(node, folderId) {
+        if (!node || !folderId) return null;
+        if (node.id === folderId) return node;
+        var folders = node.folders || [];
+        for (var i = 0; i < folders.length; i += 1) {
+          var found = findFolderNodeById(folders[i], folderId);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function findFolderPath(node, folderId, path) {
+        if (!node) return null;
+        if (node.id === folderId) return path;
+        var folders = node.folders || [];
+        for (var i = 0; i < folders.length; i += 1) {
+          var childPath = path.concat([{ id: folders[i].id, name: folders[i].name }]);
+          var found = findFolderPath(folders[i], folderId, childPath);
+          if (found) return found;
+        }
+        return null;
+      }
+
+      function getDefaultNewFolderParentId() {
+        return currentViewFolderId || (currentTree && currentTree.id) || '';
+      }
+
+      function getDefaultNewFolderLocationLabel() {
+        if (!currentViewFolderId || !currentTree) return 'Shared Team Drive (root)';
+        var path = findFolderPath(currentTree, currentViewFolderId, []);
+        return path && path.length ? path.map(function (folder) { return folder.name; }).join('  >  ') : 'Shared Team Drive (root)';
+      }
+
+      function renderFolderBreadcrumb(path) {
+        if (!folderBreadcrumb) return;
+        folderBreadcrumb.textContent = '';
+        if (!path || path.length === 0) {
+          folderBreadcrumb.hidden = true;
+          return;
+        }
+
+        folderBreadcrumb.hidden = false;
+        var truncated = path.length > 4;
+        if (truncated) {
+          var ellipsis = document.createElement('span');
+          ellipsis.className = 'font-body text-body-md text-light-on-surface-variant';
+          ellipsis.textContent = '...';
+          folderBreadcrumb.appendChild(ellipsis);
+          path = path.slice(-2);
+        }
+        path.forEach(function (segment, index) {
+          if (index > 0 || (truncated && index === 0)) {
+            var separator = document.createElement('span');
+            separator.className = 'text-light-on-surface-variant inline-flex items-center shrink-0';
+            separator.style.fontSize = '1.2em';
+            separator.style.lineHeight = '1';
+            separator.style.marginLeft = '0.25rem';
+            separator.style.marginRight = '0.25rem';
+            separator.setAttribute('aria-hidden', 'true');
+            separator.textContent = '>';
+            folderBreadcrumb.appendChild(separator);
+          }
+          var crumb = document.createElement('button');
+          crumb.type = 'button';
+          crumb.className = 'max-w-[220px] truncate font-headline text-headline-lg text-light-on-surface hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary';
+          crumb.textContent = segment.name || '';
+          crumb.setAttribute('aria-label', 'Open folder ' + (segment.name || ''));
+          crumb.addEventListener('click', function () {
+            openFolderById(segment.id);
+          });
+          folderBreadcrumb.appendChild(crumb);
+        });
+      }
+
+      function renderCurrentView() {
+        if (!currentTree) return;
+        var node = currentViewFolderId ? findFolderNodeById(currentTree, currentViewFolderId) : currentTree;
+        if (!node) {
+          currentViewFolderId = null;
+          node = currentTree;
+        }
+        if (mainViewTitle) {
+          mainViewTitle.textContent = 'Shared Team Drive';
+          mainViewTitle.hidden = !!currentViewFolderId;
+        }
+        renderFolderBreadcrumb(currentViewFolderId ? findFolderPath(currentTree, currentViewFolderId, []) : []);
+        if (backToPreviousFrameBtn) backToPreviousFrameBtn.hidden = !currentViewFolderId;
+        renderFolders(node.folders || []);
+        renderFiles(currentViewFolderId ? (node.files || []) : flattenFiles(node));
+      }
+
+      function openFolderById(folderId) {
+        if (!currentTree || !folderId) return;
+        if (folderId === currentTree.id) {
+          currentViewFolderId = null;
+          renderCurrentView();
+          return;
+        }
+        var node = findFolderNodeById(currentTree, folderId);
+        if (!node) return;
+        if (currentViewFolderId === folderId) return;
+        currentViewFolderId = folderId;
+        renderCurrentView();
+      }
+
+      function goBackToPreviousFrame() {
+        if (!currentTree || !currentViewFolderId) return;
+        var path = findFolderPath(currentTree, currentViewFolderId, []);
+        currentViewFolderId = path && path.length > 1 ? path[path.length - 2].id : null;
+        renderCurrentView();
+      }
+
+      if (backToPreviousFrameBtn) {
+        backToPreviousFrameBtn.addEventListener('click', goBackToPreviousFrame);
+      }
 
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
       function btnExpanded(btn) { return btn.getAttribute('aria-expanded') === 'true'; }
 
       function verticalReveal(el, isOpen, onDone) {
@@ -1014,6 +1047,520 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           el._vrAnim = null;
           if (onDone) onDone();
         };
+      }
+
+      // Unified live folder picker state & recursive renderer
+      var pickerConfigs = {
+        upload: {
+          containerId: 'standalone-folder-tree',
+          btnClass: 'standalone-folder-btn',
+          checkClass: 'folder-check-icon',
+          expandedIds: new Set(),
+          selectedId: '',
+          selectedPath: '',
+          lastSignature: null,
+          onSelect: function () {
+            setUploadStatus('', false);
+            updateUploadSubmitState();
+          }
+        },
+        newFolder: {
+          containerId: 'new-folder-tree',
+          btnClass: 'new-folder-btn',
+          checkClass: 'new-folder-check-icon',
+          expandedIds: new Set(),
+          selectedId: '',
+          selectedPath: '',
+          lastSignature: null,
+          onSelect: function (id, path) {
+            var hidden = document.getElementById('new-folder-parent');
+            var label = document.getElementById('new-folder-location-label');
+            if (hidden) hidden.value = id || getDefaultNewFolderParentId();
+            if (label) label.textContent = path || getDefaultNewFolderLocationLabel();
+            setNewFolderStatus('', false);
+          }
+        },
+        move: {
+          containerId: 'move-folder-tree',
+          btnClass: 'move-folder-btn',
+          checkClass: 'move-check-icon',
+          expandedIds: new Set(),
+          selectedId: '',
+          selectedPath: '',
+          lastSignature: null,
+          onSelect: null
+        }
+      };
+
+      function folderTreeSignature(folders) {
+        return JSON.stringify((folders || []).map(function (f) {
+          return [f.id, f.name, folderTreeSignature(f.folders)];
+        }));
+      }
+
+      function indexFolderPaths(folders, parentPath, map) {
+        (folders || []).forEach(function (f) {
+          var displayPath = parentPath ? (parentPath + ' / ' + f.name) : f.name;
+          map[f.id] = displayPath;
+          if (f.folders && f.folders.length) {
+            indexFolderPaths(f.folders, displayPath, map);
+          }
+        });
+        return map;
+      }
+
+      function updatePickerSelectionUI(picker) {
+        var container = document.getElementById(picker.containerId);
+        if (!container) return;
+        var btns = container.querySelectorAll('.' + picker.btnClass);
+        btns.forEach(function (b) {
+          var isSelected = b.getAttribute('data-folder-id') === picker.selectedId;
+          var existingCheck = b.querySelector('.' + picker.checkClass);
+          var icon = b.querySelector('.material-symbols-outlined');
+          if (isSelected) {
+            b.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+            b.classList.remove('text-light-on-surface');
+            if (icon) icon.classList.remove('text-light-on-surface-variant');
+            if (!existingCheck) {
+              var check = document.createElement('span');
+              check.className = picker.checkClass + ' material-symbols-outlined text-[18px] shrink-0';
+              check.setAttribute('aria-hidden', 'true');
+              check.textContent = 'check';
+              b.appendChild(check);
+            }
+          } else {
+            b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            b.classList.add('text-light-on-surface');
+            if (existingCheck) existingCheck.remove();
+            if (icon) icon.classList.add('text-light-on-surface-variant');
+          }
+        });
+      }
+
+      function buildFolderNodes(folders, parentPath, picker, depth) {
+        var frag = document.createDocumentFragment();
+        var level = depth || 0;
+        var list = folders || [];
+        list.forEach(function (folder, idx) {
+          var hasSubs = Array.isArray(folder.folders) && folder.folders.length > 0;
+          var displayPath = parentPath ? (parentPath + ' / ' + folder.name) : folder.name;
+          var isExpanded = hasSubs && picker.expandedIds.has(folder.id);
+          var isSelected = picker.selectedId === folder.id;
+          var isLast = idx === list.length - 1;
+
+          var wrapper = document.createElement('div');
+          wrapper.className = 'flex flex-col gap-0.5';
+
+          var row = document.createElement('div');
+          row.className = 'flex items-center gap-gutter-xs relative';
+          if (level > 0) {
+            var elbow = document.createElement('span');
+            elbow.className = 'absolute -left-[13px] top-1/2 w-3 border-t border-light-outline-variant pointer-events-none';
+            elbow.setAttribute('aria-hidden', 'true');
+            row.appendChild(elbow);
+            if (isLast) {
+              var cap = document.createElement('span');
+              cap.className = 'absolute -left-[13px] top-[calc(50%+1px)] bottom-[-2px] w-px bg-light-surface-container-lowest pointer-events-none';
+              cap.setAttribute('aria-hidden', 'true');
+              row.appendChild(cap);
+            }
+          }
+
+          if (hasSubs) {
+            var toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+            toggleBtn.setAttribute('aria-label', 'Toggle ' + (folder.name || '') + ' subfolders');
+            toggleBtn.className = 'inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface hover:bg-light-surface-container-low cursor-pointer shrink-0';
+            var arrowIcon = document.createElement('span');
+            arrowIcon.className = 'material-symbols-outlined text-[18px]';
+            arrowIcon.textContent = isExpanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
+            toggleBtn.appendChild(arrowIcon);
+            row.appendChild(toggleBtn);
+          } else {
+            var leafBtn = document.createElement('button');
+            leafBtn.type = 'button';
+            leafBtn.disabled = true;
+            leafBtn.tabIndex = -1;
+            leafBtn.setAttribute('aria-hidden', 'true');
+            leafBtn.className = 'inline-flex items-center justify-center w-7 h-7 rounded-full text-light-outline shrink-0 opacity-50 pointer-events-none cursor-default';
+            var leafArrow = document.createElement('span');
+            leafArrow.className = 'material-symbols-outlined text-[18px]';
+            leafArrow.textContent = 'keyboard_arrow_right';
+            leafBtn.appendChild(leafArrow);
+            row.appendChild(leafBtn);
+          }
+
+          var folderBtn = document.createElement('button');
+          folderBtn.type = 'button';
+          folderBtn.setAttribute('data-folder-id', folder.id);
+          folderBtn.setAttribute('data-folder-path', displayPath);
+          folderBtn.className = picker.btnClass + ' flex-1 min-w-0 flex items-center justify-between gap-gutter-xs px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low text-left cursor-pointer ' +
+            (isSelected ? 'bg-light-secondary-container text-light-on-secondary-container' : 'text-light-on-surface');
+
+          var leftSpan = document.createElement('span');
+          leftSpan.className = 'flex items-center gap-gutter-sm min-w-0';
+          var fIcon = document.createElement('span');
+          fIcon.className = 'material-symbols-outlined text-[18px] shrink-0' + (isSelected ? '' : ' text-light-on-surface-variant');
+          fIcon.style.fontVariationSettings = "'FILL' 1";
+          fIcon.setAttribute('aria-hidden', 'true');
+          fIcon.textContent = 'folder';
+          var fName = document.createElement('span');
+          fName.className = 'font-body text-body-md truncate';
+          fName.setAttribute('data-design-text-token', 'body-md');
+          fName.textContent = folder.name || '';
+          leftSpan.appendChild(fIcon);
+          leftSpan.appendChild(fName);
+          folderBtn.appendChild(leftSpan);
+
+          if (isSelected) {
+            var check = document.createElement('span');
+            check.className = picker.checkClass + ' material-symbols-outlined text-[18px] shrink-0';
+            check.setAttribute('aria-hidden', 'true');
+            check.textContent = 'check';
+            folderBtn.appendChild(check);
+          }
+
+          folderBtn.addEventListener('click', function () {
+            if (picker.selectedId === folder.id) {
+              picker.selectedId = '';
+              picker.selectedPath = '';
+              updatePickerSelectionUI(picker);
+              if (picker.onSelect) picker.onSelect('', '');
+              return;
+            }
+            picker.selectedId = folder.id;
+            picker.selectedPath = displayPath;
+            updatePickerSelectionUI(picker);
+            if (picker.onSelect) picker.onSelect(folder.id, displayPath);
+          });
+
+          row.appendChild(folderBtn);
+          wrapper.appendChild(row);
+
+          if (hasSubs) {
+            var subList = document.createElement('div');
+            subList.className = 'ml-[18px] pl-[12px] border-l border-light-outline-variant flex flex-col gap-0.5';
+            subList.hidden = !isExpanded;
+            subList.appendChild(buildFolderNodes(folder.folders, displayPath, picker, level + 1));
+            wrapper.appendChild(subList);
+
+            (function (btnEl, listEl, iconEl, folderId) {
+              btnEl.addEventListener('click', function (e) {
+                e.stopPropagation();
+                var willOpen = btnEl.getAttribute('aria-expanded') !== 'true';
+                if (willOpen) picker.expandedIds.add(folderId);
+                else picker.expandedIds.delete(folderId);
+                verticalReveal(listEl, willOpen);
+                btnEl.setAttribute('aria-expanded', String(willOpen));
+                iconEl.textContent = willOpen ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
+              });
+            })(toggleBtn, subList, arrowIcon, folder.id);
+          }
+
+          frag.appendChild(wrapper);
+        });
+        return frag;
+      }
+
+      function renderPicker(picker, folders, forcePreserveIfUnchanged) {
+        var container = document.getElementById(picker.containerId);
+        if (!container) return;
+
+        if (!currentTree && isTreeFetching) {
+          container.textContent = '';
+          var loading = document.createElement('p');
+          loading.className = 'font-body text-body-sm text-light-on-surface-variant px-gutter-sm py-gutter-md text-center';
+          loading.textContent = 'Loading folders...';
+          container.appendChild(loading);
+          picker.lastSignature = null;
+          return;
+        }
+
+        var list = folders || [];
+        var pathMap = indexFolderPaths(list, '', {});
+
+        // Prune expanded IDs that no longer exist in Drive
+        Array.from(picker.expandedIds).forEach(function (id) {
+          if (!Object.prototype.hasOwnProperty.call(pathMap, id)) {
+            picker.expandedIds.delete(id);
+          }
+        });
+
+        // Reconcile selected ID (keep updated path if renamed/moved, clear if deleted)
+        if (picker.selectedId) {
+          if (Object.prototype.hasOwnProperty.call(pathMap, picker.selectedId)) {
+            var updatedPath = pathMap[picker.selectedId];
+            if (updatedPath !== picker.selectedPath) {
+              picker.selectedPath = updatedPath;
+              if (picker.onSelect) picker.onSelect(picker.selectedId, picker.selectedPath);
+            }
+          } else {
+            picker.selectedId = '';
+            picker.selectedPath = '';
+            if (picker.onSelect) picker.onSelect('', '');
+          }
+        }
+
+        var sig = folderTreeSignature(list);
+        if (forcePreserveIfUnchanged && picker.lastSignature === sig) {
+          updatePickerSelectionUI(picker);
+          return;
+        }
+
+        var prevScroll = container.scrollTop;
+        container.textContent = '';
+        if (list.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'font-body text-body-sm text-light-on-surface-variant px-gutter-sm py-gutter-md text-center';
+          empty.textContent = 'No folders found in Drive.';
+          container.appendChild(empty);
+        } else {
+          container.appendChild(buildFolderNodes(list, '', picker));
+        }
+        picker.lastSignature = sig;
+        container.scrollTop = prevScroll;
+      }
+
+      function resetPicker(picker) {
+        picker.expandedIds.clear();
+        picker.selectedId = '';
+        picker.selectedPath = '';
+        picker.lastSignature = null;
+        if (picker.onSelect) picker.onSelect('', '');
+      }
+
+      function renderLocationPath(path, options) {
+        var container = document.getElementById('location-tree-content');
+        if (!container) return;
+        container.textContent = '';
+
+        if (options && options.loading) {
+          var loadingEl = document.createElement('span');
+          loadingEl.className = 'font-body text-body-sm text-light-on-surface-variant py-0.5';
+          loadingEl.textContent = 'Loading location...';
+          container.appendChild(loadingEl);
+          return;
+        }
+        if (options && options.error) {
+          var errEl = document.createElement('span');
+          errEl.className = 'font-body text-body-sm text-light-error py-0.5';
+          errEl.textContent = options.error;
+          container.appendChild(errEl);
+          return;
+        }
+        if (options && options.trashed) {
+          var trashEl = document.createElement('span');
+          trashEl.className = 'font-body text-body-sm text-light-on-surface-variant py-0.5';
+          trashEl.textContent = 'File is in Trash';
+          container.appendChild(trashEl);
+          return;
+        }
+
+        var segments = Array.isArray(path) ? path : [];
+        if (segments.length === 0) {
+          var rootRow = document.createElement('div');
+          rootRow.className = 'flex items-center gap-1.5 py-0.5';
+          var rootPill = document.createElement('div');
+          rootPill.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container';
+          var rootIcon = document.createElement('span');
+          rootIcon.className = 'material-symbols-outlined text-[15px] shrink-0';
+          rootIcon.style.fontVariationSettings = "'FILL' 1";
+          rootIcon.setAttribute('aria-hidden', 'true');
+          rootIcon.textContent = 'folder_open';
+          var rootLabel = document.createElement('span');
+          rootLabel.className = 'font-label text-label-md';
+          rootLabel.setAttribute('data-design-text-token', 'label-md');
+          rootLabel.textContent = TEMP_MAIN_LABEL;
+          rootPill.appendChild(rootIcon);
+          rootPill.appendChild(rootLabel);
+          rootRow.appendChild(rootPill);
+          container.appendChild(rootRow);
+          return;
+        }
+
+        segments.forEach(function (seg, i) {
+          var isLast = i === segments.length - 1;
+          var row = document.createElement('div');
+          row.className = 'flex items-center gap-1.5 py-0.5' + (isLast ? '' : ' text-light-on-surface');
+          if (i > 0) {
+            row.style.paddingLeft = (i * 14) + 'px';
+            var connector = document.createElement('span');
+            connector.className = 'inline-block w-2.5 h-3 border-l border-b rounded-bl-[2px] -mt-1.5 shrink-0 ' + (isLast ? 'border-light-primary' : 'border-light-outline');
+            connector.setAttribute('aria-hidden', 'true');
+            row.appendChild(connector);
+          }
+          if (isLast) {
+            var pill = document.createElement('div');
+            pill.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container min-w-0';
+            var lastIcon = document.createElement('span');
+            lastIcon.className = 'material-symbols-outlined text-[15px] shrink-0';
+            lastIcon.style.fontVariationSettings = "'FILL' 1";
+            lastIcon.setAttribute('aria-hidden', 'true');
+            lastIcon.textContent = 'folder_open';
+            var lastName = document.createElement('span');
+            lastName.className = 'font-label text-label-md truncate';
+            lastName.setAttribute('data-design-text-token', 'label-md');
+            lastName.textContent = seg.name || '';
+            pill.appendChild(lastIcon);
+            pill.appendChild(lastName);
+            row.appendChild(pill);
+          } else {
+            var ancIcon = document.createElement('span');
+            ancIcon.className = 'material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0';
+            ancIcon.style.fontVariationSettings = "'FILL' 1";
+            ancIcon.setAttribute('aria-hidden', 'true');
+            ancIcon.textContent = 'folder';
+            var ancName = document.createElement('span');
+            ancName.className = 'font-body text-body-sm text-light-on-surface truncate';
+            ancName.setAttribute('data-design-text-token', 'body-sm');
+            ancName.textContent = seg.name || '';
+            row.appendChild(ancIcon);
+            row.appendChild(ancName);
+          }
+          container.appendChild(row);
+        });
+      }
+
+      var overlay = document.getElementById('upload-overlay');
+      var frame = document.getElementById('upload-frame');
+      var openBtn = document.getElementById('open-upload-modal-btn');
+      var closeBtn = document.getElementById('close-upload-frame-btn');
+      var cancelBtn = document.getElementById('cancel-upload-frame-btn');
+      var confirmBtn = document.getElementById('confirm-upload-frame-btn');
+      var backdrop = document.getElementById('upload-backdrop');
+
+      var newFolderOverlay = document.getElementById('new-folder-overlay');
+      var newFolderFrame = document.getElementById('new-folder-frame');
+      var newFolderBackdrop = document.getElementById('new-folder-backdrop');
+      var openNewFolderBtn = document.getElementById('open-new-folder-btn');
+      var closeNewFolderBtn = document.getElementById('close-new-folder-btn');
+      var cancelNewFolderBtn = document.getElementById('cancel-new-folder-btn');
+      var createFolderBtn = document.getElementById('create-folder-submit-btn');
+      var newFolderForm = document.getElementById('new-folder-form');
+
+      var fileActionsOverlay = document.getElementById('file-actions-overlay');
+      var fileActionsFrame = document.getElementById('file-actions-frame');
+      var fileActionsBackdrop = document.getElementById('file-actions-backdrop');
+      var closeFileActionsBtn = document.getElementById('close-file-actions-btn');
+      var currentFileId = null;
+
+      var locationBtn = document.getElementById('action-location-btn');
+      var locationPanel = document.getElementById('location-tree-panel');
+      var locationChevron = document.getElementById('location-chevron');
+
+      var moveOverlay = document.getElementById('move-folder-overlay');
+      var moveFrame = document.getElementById('move-folder-frame');
+      var moveBackdrop = document.getElementById('move-folder-backdrop');
+      var moveBtn = document.getElementById('action-move-btn');
+      var closeMoveBtn = document.getElementById('close-move-frame-btn');
+      var cancelMoveBtn = document.getElementById('cancel-move-frame-btn');
+      var confirmMoveBtn = document.getElementById('confirm-move-frame-btn');
+
+      function isUploadOpen() { return !!(overlay && !overlay.classList.contains('hidden')); }
+      function isNewFolderOpen() { return !!(newFolderOverlay && !newFolderOverlay.classList.contains('hidden')); }
+      function isMoveOpen() { return !!(moveOverlay && !moveOverlay.classList.contains('hidden')); }
+      function isLocationOpen() {
+        return !!(fileActionsOverlay && !fileActionsOverlay.classList.contains('hidden') && locationPanel && !locationPanel.hidden);
+      }
+      function anyPickerOpen() {
+        return isUploadOpen() || isNewFolderOpen() || isMoveOpen() || isLocationOpen();
+      }
+
+      function refreshOpenPickers() {
+        var folders = (currentTree && currentTree.folders) || [];
+        if (isUploadOpen()) renderPicker(pickerConfigs.upload, folders, true);
+        if (isNewFolderOpen()) renderPicker(pickerConfigs.newFolder, folders, true);
+        if (isMoveOpen()) renderPicker(pickerConfigs.move, folders, true);
+      }
+
+      function refreshOpenFileLocation() {
+        if (!isLocationOpen() || !currentFileId) return;
+        if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+        var reqFileId = currentFileId;
+        var reqSeq = ++locationRequestSeq;
+        google.script.run
+          .withSuccessHandler(function (info) {
+            if (reqSeq !== locationRequestSeq || reqFileId !== currentFileId || !isLocationOpen()) return;
+            if (!info || info.trashed) {
+              renderLocationPath([], { trashed: true });
+              return;
+            }
+            renderLocationPath(info.path || []);
+          })
+          .withFailureHandler(function (err) {
+            if (reqSeq !== locationRequestSeq || reqFileId !== currentFileId || !isLocationOpen()) return;
+            renderLocationPath([], { error: 'Could not load location: ' + (err && err.message ? err.message : String(err)) });
+          })
+          .getFileLocation(reqFileId);
+      }
+
+      function syncRefreshTimer() {
+        if (anyPickerOpen()) {
+          if (!refreshTimer) {
+            refreshTimer = setInterval(function () {
+              if (!anyPickerOpen()) {
+                syncRefreshTimer();
+                return;
+              }
+              fetchTree(true);
+              if (isLocationOpen()) refreshOpenFileLocation();
+            }, REFRESH_INTERVAL_MS);
+          }
+        } else if (refreshTimer) {
+          clearInterval(refreshTimer);
+          refreshTimer = null;
+        }
+      }
+
+      window.addEventListener('focus', function () {
+        if (anyPickerOpen()) {
+          fetchTree(true);
+          if (isLocationOpen()) refreshOpenFileLocation();
+        }
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && anyPickerOpen()) {
+          fetchTree(true);
+          if (isLocationOpen()) refreshOpenFileLocation();
+        }
+      });
+
+      function fetchTree(silent, onDone) {
+        if (onDone) treeCallbacks.push(onDone);
+        if (isTreeFetching) return;
+        isTreeFetching = true;
+        if (!silent && countBadge) countBadge.textContent = 'Loading...';
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          isTreeFetching = false;
+          currentTree = { id: '', name: '', files: [], folders: [] };
+          renderCurrentView();
+          renderFolderFilterOptions([]);
+          refreshOpenPickers();
+          var noGasCbs = treeCallbacks.splice(0);
+          noGasCbs.forEach(function (cb) { cb(null, currentTree); });
+          return;
+        }
+        google.script.run
+          .withSuccessHandler(function (tree) {
+            isTreeFetching = false;
+            currentTree = tree || { id: '', name: '', files: [], folders: [] };
+            renderCurrentView();
+            renderFolderFilterOptions(currentTree.folders || []);
+            refreshOpenPickers();
+            var cbs = treeCallbacks.splice(0);
+            cbs.forEach(function (cb) { cb(null, currentTree); });
+          })
+          .withFailureHandler(function (err) {
+            isTreeFetching = false;
+            var msg = 'Could not load Drive files: ' + (err && err.message ? err.message : String(err));
+            if (!silent) showLoadError(msg);
+            if (isUploadOpen() && !currentTree) setUploadStatus(msg, true);
+            if (isNewFolderOpen() && !currentTree) setNewFolderStatus(msg, true);
+            var cbs = treeCallbacks.splice(0);
+            cbs.forEach(function (cb) { cb(err, null); });
+          })
+          .getTree();
       }
 
       function animateContainerTransform(frameEl, triggerEl, overlayEl, isOpen, onDone) {
@@ -1070,135 +1617,192 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         };
       }
 
-      function clearFolderSelections() {
-        var btns = document.querySelectorAll('.standalone-folder-btn');
-        btns.forEach(function (b) {
-          b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
-          b.classList.add('text-light-on-surface');
-          var existingCheck = b.querySelector('.folder-check-icon');
-          if (existingCheck) existingCheck.remove();
-          var icon = b.querySelector('.material-symbols-outlined');
-          if (icon) icon.classList.add('text-light-on-surface-variant');
-        });
-      }
-      function openUploadFrame() {
-        if (!overlay || !frame) return;
-        collapseAllSubfolders();
-        clearFolderSelections();
-        overlay.classList.remove('hidden');
-        overlay.classList.add('flex');
-        overlay.setAttribute('aria-hidden', 'false');
-        frame.classList.remove('upload-frame-closing','upload-frame-opening');
-        frame.style.display = '';
-        animateContainerTransform(frame, openBtn, overlay, true);
-      }
-
-      function closeUploadFrame() {
-        if (!overlay || !frame || overlay.classList.contains('hidden')) return;
-        if (reduceMotion) {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('flex');
-          overlay.setAttribute('aria-hidden', 'true');
-          return;
-        }
-        animateContainerTransform(frame, openBtn, overlay, false, function () {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('flex');
-          overlay.setAttribute('aria-hidden', 'true');
-        });
-      }
-
-      if (openBtn) openBtn.addEventListener('click', openUploadFrame);
-      if (closeBtn) closeBtn.addEventListener('click', closeUploadFrame);
-      if (cancelBtn) cancelBtn.addEventListener('click', closeUploadFrame);
-      if (confirmBtn) confirmBtn.addEventListener('click', closeUploadFrame);
-      if (backdrop) backdrop.addEventListener('click', closeUploadFrame);
-
+      // Upload Folder modal
       var fileInput = document.getElementById('standalone-file-input');
       var fileLabel = document.getElementById('standalone-file-label');
       if (fileInput && fileLabel) {
         fileInput.addEventListener('change', function () {
           if (fileInput.files && fileInput.files[0]) {
             fileLabel.textContent = fileInput.files[0].name;
+            setUploadStatus('', false);
+          } else {
+            fileLabel.textContent = 'Choose a file or drag it here';
           }
+          updateUploadSubmitState();
         });
       }
 
-      function bindToggleButtons(selector) {
-        document.querySelectorAll(selector).forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var targetId = btn.getAttribute('data-toggle-subfolders') || btn.getAttribute('data-move-toggle');
-            var subList = document.getElementById(targetId);
-            var icon = btn.querySelector('.material-symbols-outlined');
-            if (!subList) return;
-            var willOpen = btn.getAttribute('aria-expanded') !== 'true';
-            verticalReveal(subList, willOpen);
-            btn.setAttribute('aria-expanded', String(willOpen));
-            if (icon) icon.textContent = willOpen ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
-          });
-        });
+      var uploadProgressTimer = null;
+      var uploadProgressValue = 0;
+      function clearUploadProgress() {
+        if (uploadProgressTimer) { clearInterval(uploadProgressTimer); uploadProgressTimer = null; }
       }
-      bindToggleButtons('[data-toggle-subfolders]');
-      bindToggleButtons('[data-move-toggle]');
-
-      function collapseAllSubfolders() {
-        document.querySelectorAll('[data-toggle-subfolders], [data-move-toggle], [data-new-folder-toggle]').forEach(function (btn) {
-          var targetId = btn.getAttribute('data-toggle-subfolders') || btn.getAttribute('data-move-toggle') || btn.getAttribute('data-new-folder-toggle');
-          var subList = document.getElementById(targetId);
-          var icon = btn.querySelector('.material-symbols-outlined');
-          if (subList) { if (subList._vrAnim) subList._vrAnim.cancel(); subList.hidden = true; }
-          btn.setAttribute('aria-expanded', 'false');
-          if (icon) icon.textContent = 'keyboard_arrow_right';
-        });
+      function renderUploadProgress(pct) {
+        uploadProgressValue = Math.max(0, Math.min(100, Math.round(pct)));
+        if (uploadProgressBar) uploadProgressBar.style.width = uploadProgressValue + '%';
+        if (uploadPercentLabel) uploadPercentLabel.textContent = uploadProgressValue + '%';
+        setUploadStatus('Uploading... ' + uploadProgressValue + '%', false);
+      }
+      function animateUploadProgressTo(targetPct, durationMs) {
+        clearUploadProgress();
+        targetPct = Math.max(0, Math.min(100, Math.round(targetPct)));
+        var start = uploadProgressValue;
+        if (targetPct <= start) { renderUploadProgress(targetPct); return; }
+        var startTime = Date.now();
+        var duration = Math.max(120, durationMs || 500);
+        uploadProgressTimer = setInterval(function () {
+          var t = Math.min(1, (Date.now() - startTime) / duration);
+          var eased = 1 - Math.pow(1 - t, 3);
+          var next = Math.round(start + (targetPct - start) * eased);
+          if (next <= uploadProgressValue && uploadProgressValue < targetPct) next = uploadProgressValue + 1;
+          if (next > targetPct) next = targetPct;
+          renderUploadProgress(next);
+          if (t >= 1 || uploadProgressValue >= targetPct) {
+            clearUploadProgress();
+            renderUploadProgress(targetPct);
+          }
+        }, 60);
       }
 
-      function bindFolderSelection(btnSelector, checkClass, onSelect) {
-        var btns = document.querySelectorAll(btnSelector);
-        btns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            btns.forEach(function (b) {
-              b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
-              b.classList.add('text-light-on-surface');
-              var existingCheck = b.querySelector('.' + checkClass);
-              if (existingCheck) existingCheck.remove();
-              var icon = b.querySelector('.material-symbols-outlined');
-              if (icon) icon.classList.add('text-light-on-surface-variant');
-            });
-            btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
-            btn.classList.remove('text-light-on-surface');
-            var selectedIcon = btn.querySelector('.material-symbols-outlined');
-            if (selectedIcon) selectedIcon.classList.remove('text-light-on-surface-variant');
-            var check = document.createElement('span');
-            check.className = checkClass + ' material-symbols-outlined text-[18px]';
-            check.setAttribute('aria-hidden', 'true');
-            check.textContent = 'check';
-            btn.appendChild(check);
-            if (onSelect) onSelect(btn);
-          });
-        });
+      function setUploadBusy(busy) {
+        activeUpload = busy;
+        updateUploadSubmitState();
+        if (cancelBtn) cancelBtn.disabled = busy;
+        if (closeBtn) closeBtn.disabled = busy;
+        if (!busy) clearUploadProgress();
       }
-      bindFolderSelection('.standalone-folder-btn', 'folder-check-icon');
-      bindFolderSelection('.move-folder-btn', 'move-check-icon');
-      bindFolderSelection('.new-folder-btn', 'new-folder-check-icon', function (btn) {
-        var value = btn.getAttribute('data-new-folder') || '';
-        var hidden = document.getElementById('new-folder-parent');
-        var label = document.getElementById('new-folder-location-label');
-        if (hidden) hidden.value = value;
-        if (label) label.textContent = value || 'Shared Team Drive';
-      });
 
-      document.querySelectorAll('[data-new-folder-toggle]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var targetId = btn.getAttribute('data-new-folder-toggle');
-          var subList = document.getElementById(targetId);
-          var icon = btn.querySelector('.material-symbols-outlined');
-          if (!subList) return;
-          var willOpen = btn.getAttribute('aria-expanded') !== 'true';
-          verticalReveal(subList, willOpen);
-          btn.setAttribute('aria-expanded', String(willOpen));
-          if (icon) icon.textContent = willOpen ? 'keyboard_arrow_down' : 'keyboard_arrow_right';
-        });
-      });
+      function openUploadFrame() {
+        if (!overlay || !frame) return;
+        resetPicker(pickerConfigs.upload);
+        uploadProgressValue = 0;
+        if (uploadProgressBar) uploadProgressBar.style.width = '0%';
+        if (uploadPercentLabel) uploadPercentLabel.textContent = '0%';
+        setUploadStatus('', false);
+        setUploadBusy(false);
+        renderPicker(pickerConfigs.upload, (currentTree && currentTree.folders) || [], false);
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        overlay.setAttribute('aria-hidden', 'false');
+        frame.classList.remove('upload-frame-closing', 'upload-frame-opening');
+        frame.style.display = '';
+        animateContainerTransform(frame, openBtn, overlay, true);
+        fetchTree(true);
+        syncRefreshTimer();
+      }
+
+      function closeUploadFrame() {
+        if (activeUpload) return;
+        if (!overlay || !frame || overlay.classList.contains('hidden')) return;
+        var finish = function () {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          overlay.setAttribute('aria-hidden', 'true');
+          syncRefreshTimer();
+        };
+        if (reduceMotion) { finish(); return; }
+        animateContainerTransform(frame, openBtn, overlay, false, finish);
+      }
+
+      function readBlobAsBase64(blob, cb) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var result = String(reader.result || '');
+          var comma = result.indexOf(',');
+          cb(null, comma >= 0 ? result.slice(comma + 1) : result);
+        };
+        reader.onerror = function () { cb(new Error('Could not read selected file')); };
+        reader.readAsDataURL(blob);
+      }
+
+      function handleUploadSubmit() {
+        if (activeUpload) return;
+        var file = fileInput && fileInput.files && fileInput.files[0];
+        if (!file) {
+          setUploadStatus('Please select a file to upload.', true);
+          return;
+        }
+        var folderId = pickerConfigs.upload.selectedId;
+        if (!folderId) {
+          setUploadStatus('Please select a destination folder.', true);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          setUploadStatus('Google Apps Script backend is unavailable.', true);
+          return;
+        }
+
+        setUploadBusy(true);
+        uploadProgressValue = 0;
+        renderUploadProgress(0);
+        var mime = file.type || 'application/octet-stream';
+
+        google.script.run
+          .withSuccessHandler(function (key) {
+            var total = file.size;
+            var offset = 0;
+
+            function sendNext() {
+              if (total === 0) {
+                animateUploadProgressTo(100, 300);
+                google.script.run
+                  .withSuccessHandler(onUploadComplete)
+                  .withFailureHandler(onUploadError)
+                  .uploadChunk(key, '', 0, 0);
+                return;
+              }
+              var end = Math.min(offset + CHUNK, total);
+              var targetPct = Math.round((end / total) * 100);
+              // Ease toward this chunk's completion while the request is in flight.
+              var remaining = Math.max(1, targetPct - uploadProgressValue);
+              animateUploadProgressTo(Math.max(1, targetPct - 1), Math.min(4000, 500 + remaining * 35));
+              readBlobAsBase64(file.slice(offset, end), function (readErr, base64) {
+                if (readErr) { onUploadError(readErr); return; }
+                google.script.run
+                  .withSuccessHandler(function () {
+                    offset = end;
+                    var actualPct = Math.round((offset / total) * 100);
+                    animateUploadProgressTo(actualPct, 350);
+                    if (offset < total) {
+                      sendNext();
+                    } else {
+                      onUploadComplete();
+                    }
+                  })
+                  .withFailureHandler(onUploadError)
+                  .uploadChunk(key, base64, offset, total);
+              });
+            }
+
+            // Nudge off 0 immediately so it doesn't appear stuck before first chunk ack.
+            animateUploadProgressTo(2, 350);
+            sendNext();
+          })
+          .withFailureHandler(onUploadError)
+          .startUpload(file.name, mime, folderId);
+
+        function onUploadComplete() {
+          clearUploadProgress();
+          renderUploadProgress(100);
+          setUploadBusy(false);
+          setUploadStatus('', false);
+          if (fileInput) fileInput.value = '';
+          if (fileLabel) fileLabel.textContent = 'Choose a file or drag it here';
+          fetchTree(true);
+          closeUploadFrame();
+        }
+
+        function onUploadError(err) {
+          setUploadBusy(false);
+          setUploadStatus('Upload failed: ' + (err && err.message ? err.message : String(err)), true);
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openUploadFrame);
+      if (closeBtn) closeBtn.addEventListener('click', closeUploadFrame);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeUploadFrame);
+      if (confirmBtn) confirmBtn.addEventListener('click', handleUploadSubmit);
+      if (backdrop) backdrop.addEventListener('click', closeUploadFrame);
 
       var mainFrame = document.getElementById('main-frame');
 
@@ -1285,7 +1889,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function openPopFrame(overlayEl, frameEl, triggerEl) {
         if (!overlayEl || !frameEl) return;
-        collapseAllSubfolders();
         overlayEl.classList.remove('hidden');
         overlayEl.setAttribute('aria-hidden', 'false');
         frameEl.style.display = 'block';
@@ -1294,52 +1897,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animatePopFrame(frameEl, triggerEl, true);
       }
 
-      function closePopFrame(overlayEl, frameEl, triggerEl) {
+      function closePopFrame(overlayEl, frameEl, triggerEl, afterClose) {
         if (!overlayEl || !frameEl || overlayEl.classList.contains('hidden')) return;
-        if (reduceMotion) {
+        var finish = function () {
           frameEl.style.display = 'none';
           overlayEl.classList.add('hidden');
           overlayEl.setAttribute('aria-hidden', 'true');
-          return;
-        }
-        animatePopFrame(frameEl, triggerEl, false, function () {
-          frameEl.style.display = 'none';
-          overlayEl.classList.add('hidden');
-          overlayEl.setAttribute('aria-hidden', 'true');
-        });
+          if (afterClose) afterClose();
+          syncRefreshTimer();
+        };
+        if (reduceMotion) { finish(); return; }
+        animatePopFrame(frameEl, triggerEl, false, finish);
       }
 
-      var fileActionsOverlay = document.getElementById('file-actions-overlay');
-      var fileActionsFrame = document.getElementById('file-actions-frame');
-      var fileActionsBackdrop = document.getElementById('file-actions-backdrop');
-      var closeFileActionsBtn = document.getElementById('close-file-actions-btn');
-      var currentFileRow = null;
+      // File Actions & Show Location
+      function fileActionsTrigger() {
+        var row = findRowByFileId(currentFileId);
+        return row ? row.querySelector('.file-action-trigger') : null;
+      }
+      function closeFileActions() {
+        locationRequestSeq += 1;
+        closePopFrame(fileActionsOverlay, fileActionsFrame, fileActionsTrigger());
+      }
 
-      function fileActionsTrigger() { return currentFileRow ? currentFileRow.querySelector('.file-action-trigger') : null; }
-      function closeFileActions() { closePopFrame(fileActionsOverlay, fileActionsFrame, fileActionsTrigger()); }
-
-      document.querySelectorAll('.file-action-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
+      function bindFileActionTriggers() {
+        if (tbody && tbody._fileActionsBound) return;
+        if (!tbody) return;
+        tbody._fileActionsBound = true;
+        tbody.addEventListener('click', function (e) {
+          var btn = e.target.closest('.file-action-trigger');
+          if (!btn) return;
           e.stopPropagation();
-          currentFileRow = btn.closest('tr');
+          var row = btn.closest('tr');
+          currentFileId = row ? row.getAttribute('data-file-id') : null;
           var name = '';
-          if (currentFileRow) {
-            var nameEl = currentFileRow.querySelector('td span[data-design-text-token="body-md"]');
+          if (row) {
+            var nameEl = row.querySelector('td span[data-design-text-token="body-md"]');
             if (nameEl) name = nameEl.textContent.trim();
           }
           var renameInput = document.getElementById('rename-file-input');
           if (renameInput) renameInput.value = name;
           var renameForm = document.getElementById('inline-rename-form');
           if (renameForm) { if (renameForm._vrAnim) renameForm._vrAnim.cancel(); renameForm.hidden = true; }
-          var locPanel = document.getElementById('location-tree-panel');
-          if (locPanel) { if (locPanel._vrAnim) locPanel._vrAnim.cancel(); locPanel.hidden = true; }
-          var locBtn = document.getElementById('action-location-btn');
-          if (locBtn) locBtn.setAttribute('aria-expanded', 'false');
-          var locChevron = document.getElementById('location-chevron');
-          if (locChevron) locChevron.style.transform = '';
+          if (locationPanel) { if (locationPanel._vrAnim) locationPanel._vrAnim.cancel(); locationPanel.hidden = true; }
+          if (locationBtn) locationBtn.setAttribute('aria-expanded', 'false');
+          if (locationChevron) locationChevron.style.transform = '';
+          renderLocationPath([], { loading: true });
           openPopFrame(fileActionsOverlay, fileActionsFrame, btn);
+          fetchTree(true);
         });
-      });
+      }
+      bindFileActionTriggers();
       if (closeFileActionsBtn) closeFileActionsBtn.addEventListener('click', closeFileActions);
       if (fileActionsBackdrop) fileActionsBackdrop.addEventListener('click', closeFileActions);
 
@@ -1358,135 +1966,208 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (saveRenameBtn && renameForm && renameInput) {
         saveRenameBtn.addEventListener('click', function () {
           var next = renameInput.value.trim();
-          if (next && currentFileRow) {
-            var nameEl = currentFileRow.querySelector('td span[data-design-text-token="body-md"]');
+          var row = findRowByFileId(currentFileId);
+          if (next && row) {
+            var nameEl = row.querySelector('td span[data-design-text-token="body-md"]');
             if (nameEl) nameEl.textContent = next;
-            currentFileRow.setAttribute('data-file-name', next.toLowerCase());
+            row.setAttribute('data-file-name', next.toLowerCase());
           }
           verticalReveal(renameForm, false);
         });
       }
 
-      var locationBtn = document.getElementById('action-location-btn');
-      var locationPanel = document.getElementById('location-tree-panel');
-      var locationChevron = document.getElementById('location-chevron');
       if (locationBtn && locationPanel) {
         locationBtn.addEventListener('click', function () {
           var willOpen = !btnExpanded(locationBtn);
-          verticalReveal(locationPanel, willOpen);
           locationBtn.setAttribute('aria-expanded', String(willOpen));
           if (locationChevron) locationChevron.style.transform = willOpen ? 'rotate(180deg)' : '';
+          if (willOpen) {
+            var cached = findFileInTree(currentTree, currentFileId);
+            if (cached) {
+              renderLocationPath(cached.path || []);
+            } else {
+              renderLocationPath([], { loading: true });
+            }
+          } else {
+            locationRequestSeq += 1;
+          }
+          verticalReveal(locationPanel, willOpen, function () {
+            syncRefreshTimer();
+          });
+          if (willOpen) {
+            refreshOpenFileLocation();
+            syncRefreshTimer();
+          }
         });
       }
 
-      var moveOverlay = document.getElementById('move-folder-overlay');
-      var moveFrame = document.getElementById('move-folder-frame');
-      var moveBackdrop = document.getElementById('move-folder-backdrop');
-      var moveBtn = document.getElementById('action-move-btn');
-      var closeMoveBtn = document.getElementById('close-move-frame-btn');
-      var cancelMoveBtn = document.getElementById('cancel-move-frame-btn');
-      var confirmMoveBtn = document.getElementById('confirm-move-frame-btn');
+      // Move to Folder modal (uses live Drive folder data source)
       function closeMove() { closePopFrame(moveOverlay, moveFrame, moveBtn); }
-      if (moveBtn) moveBtn.addEventListener('click', function (e) { e.stopPropagation(); openPopFrame(moveOverlay, moveFrame, moveBtn); });
+      if (moveBtn) {
+        moveBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          resetPicker(pickerConfigs.move);
+          renderPicker(pickerConfigs.move, (currentTree && currentTree.folders) || [], false);
+          openPopFrame(moveOverlay, moveFrame, moveBtn);
+          fetchTree(true);
+          syncRefreshTimer();
+        });
+      }
       if (closeMoveBtn) closeMoveBtn.addEventListener('click', closeMove);
       if (cancelMoveBtn) cancelMoveBtn.addEventListener('click', closeMove);
       if (confirmMoveBtn) confirmMoveBtn.addEventListener('click', closeMove);
       if (moveBackdrop) moveBackdrop.addEventListener('click', closeMove);
 
-      var newFolderOverlay = document.getElementById('new-folder-overlay');
-      var newFolderFrame = document.getElementById('new-folder-frame');
-      var newFolderBackdrop = document.getElementById('new-folder-backdrop');
-      var openNewFolderBtn = document.getElementById('open-new-folder-btn');
-      var closeNewFolderBtn = document.getElementById('close-new-folder-btn');
-      var cancelNewFolderBtn = document.getElementById('cancel-new-folder-btn');
-      var createFolderBtn = document.getElementById('create-folder-submit-btn');
+      // New Folder defaults to the current folder, or the shared-drive root from the home view.
+      function setNewFolderBusy(busy) {
+        activeCreateFolder = busy;
+        if (createFolderBtn) createFolderBtn.disabled = busy;
+        if (cancelNewFolderBtn) cancelNewFolderBtn.disabled = busy;
+        if (closeNewFolderBtn) closeNewFolderBtn.disabled = busy;
+      }
+
       function resetNewFolderForm() {
-        collapseAllSubfolders();
+        resetPicker(pickerConfigs.newFolder);
+        setNewFolderStatus('', false);
+        setNewFolderBusy(false);
         var nameInput = document.getElementById('new-folder-name');
         if (nameInput) nameInput.value = 'Untitled Folder';
         var parentSel = document.getElementById('new-folder-parent');
-        if (parentSel) parentSel.value = 'Shared Team Drive';
+        if (parentSel) parentSel.value = getDefaultNewFolderParentId();
         var label = document.getElementById('new-folder-location-label');
-        if (label) label.textContent = 'Shared Team Drive';
-        var btns = document.querySelectorAll('.new-folder-btn');
-        btns.forEach(function (b) {
-          b.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
-          b.classList.add('text-light-on-surface');
-          var existingCheck = b.querySelector('.new-folder-check-icon');
-          if (existingCheck) existingCheck.remove();
-          var icon = b.querySelector('.material-symbols-outlined');
-          if (icon) icon.classList.add('text-light-on-surface-variant');
-        });
-        var top = document.querySelector('.new-folder-btn[data-new-folder="Shared Team Drive"]');
-        if (top) {
-          top.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
-          top.classList.remove('text-light-on-surface');
-          var topIcon = top.querySelector('.material-symbols-outlined');
-          if (topIcon) topIcon.classList.remove('text-light-on-surface-variant');
-          var check = document.createElement('span');
-          check.className = 'new-folder-check-icon material-symbols-outlined text-[18px]';
-          check.setAttribute('aria-hidden', 'true');
-          check.textContent = 'check';
-          top.appendChild(check);
-        }
+        if (label) label.textContent = getDefaultNewFolderLocationLabel();
       }
+
       function openNewFolder() {
         if (!newFolderOverlay || !newFolderFrame) return;
         resetNewFolderForm();
+        renderPicker(pickerConfigs.newFolder, (currentTree && currentTree.folders) || [], false);
         newFolderOverlay.classList.remove('hidden');
         newFolderOverlay.classList.add('flex');
         newFolderOverlay.setAttribute('aria-hidden', 'false');
-        newFolderFrame.classList.remove('pop-frame-closing','pop-frame-opening');
-        animateContainerTransform(newFolderFrame, openNewFolderBtn, newFolderOverlay, true, function(){
+        newFolderFrame.classList.remove('pop-frame-closing', 'pop-frame-opening');
+        animateContainerTransform(newFolderFrame, openNewFolderBtn, newFolderOverlay, true, function () {
           var nameInput = document.getElementById('new-folder-name');
           if (nameInput) { nameInput.focus(); nameInput.select(); }
         });
+        fetchTree(true);
+        syncRefreshTimer();
       }
+
       function closeNewFolder() {
+        if (activeCreateFolder) return;
         if (!newFolderOverlay || !newFolderFrame || newFolderOverlay.classList.contains('hidden')) return;
-        if (reduceMotion) {
+        var finish = function () {
           newFolderOverlay.classList.add('hidden');
           newFolderOverlay.classList.remove('flex');
           newFolderOverlay.setAttribute('aria-hidden', 'true');
+          syncRefreshTimer();
+        };
+        if (reduceMotion) { finish(); return; }
+        animateContainerTransform(newFolderFrame, openNewFolderBtn, newFolderOverlay, false, finish);
+      }
+
+      function handleCreateFolder() {
+        if (activeCreateFolder) return;
+        var nameInput = document.getElementById('new-folder-name');
+        var folderName = nameInput ? nameInput.value.trim() : '';
+        if (!folderName) {
+          setNewFolderStatus('Please enter a folder name.', true);
+          if (nameInput) nameInput.focus();
           return;
         }
-        animateContainerTransform(newFolderFrame, openNewFolderBtn, newFolderOverlay, false, function () {
-          newFolderOverlay.classList.add('hidden');
-          newFolderOverlay.classList.remove('flex');
-          newFolderOverlay.setAttribute('aria-hidden', 'true');
-        });
+        var parentId = pickerConfigs.newFolder.selectedId;
+        if (!parentId) parentId = getDefaultNewFolderParentId();
+        if (!parentId) {
+          setNewFolderStatus('Drive folder list is still loading. Please try again.', true);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          setNewFolderStatus('Google Apps Script backend is unavailable.', true);
+          return;
+        }
+
+        setNewFolderBusy(true);
+        setNewFolderStatus('Creating folder...', false);
+        google.script.run
+          .withSuccessHandler(function () {
+            setNewFolderBusy(false);
+            setNewFolderStatus('', false);
+            closeNewFolder();
+            fetchTree(true, function (refreshError) {
+              if (refreshError) {
+                showLoadError('Folder was created in Drive, but the DMS view could not be refreshed: ' +
+                  (refreshError.message || String(refreshError)));
+              }
+            });
+          })
+          .withFailureHandler(function (err) {
+            setNewFolderBusy(false);
+            setNewFolderStatus('Could not create folder: ' + (err && err.message ? err.message : String(err)), true);
+          })
+          .createFolder(folderName, parentId);
       }
+
       if (openNewFolderBtn) openNewFolderBtn.addEventListener('click', openNewFolder);
       if (closeNewFolderBtn) closeNewFolderBtn.addEventListener('click', closeNewFolder);
       if (cancelNewFolderBtn) cancelNewFolderBtn.addEventListener('click', closeNewFolder);
-      if (createFolderBtn) createFolderBtn.addEventListener('click', closeNewFolder);
+      if (createFolderBtn) createFolderBtn.addEventListener('click', handleCreateFolder);
+      if (newFolderForm) {
+        newFolderForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          handleCreateFolder();
+        });
+      }
       if (newFolderBackdrop) newFolderBackdrop.addEventListener('click', closeNewFolder);
 
+      // Folder Actions overlay
       var folderActionsOverlay = document.getElementById('folder-actions-overlay');
       var folderActionsFrame = document.getElementById('folder-actions-frame');
       var folderActionsBackdrop = document.getElementById('folder-actions-backdrop');
       var closeFolderActionsBtn = document.getElementById('close-folder-actions-btn');
-      var currentFolderCard = null;
-      function folderActionsTrigger() { return currentFolderCard ? currentFolderCard.querySelector('.folder-action-trigger') : null; }
+      var currentFolderId = null;
+      function folderActionsTrigger() {
+        var card = findCardByFolderId(currentFolderId);
+        return card ? card.querySelector('.folder-action-trigger') : null;
+      }
       function closeFolderActions() { closePopFrame(folderActionsOverlay, folderActionsFrame, folderActionsTrigger()); }
-      document.querySelectorAll('.folder-action-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          currentFolderCard = btn.closest('.flex.items-center.justify-between.gap-gutter-sm.px-gutter-md');
-          var name = '';
-          if (currentFolderCard) {
-            var n = currentFolderCard.querySelector('span[data-design-text-token="label-lg"]');
-            if (n) name = n.textContent.trim();
+      function bindFolderActionTriggers() {
+        if (foldersGrid && foldersGrid._folderActionsBound) return;
+        if (!foldersGrid) return;
+        foldersGrid._folderActionsBound = true;
+        foldersGrid.addEventListener('click', function (e) {
+          var btn = e.target.closest('.folder-action-trigger');
+          if (btn) {
+            e.stopPropagation();
+            var actionCard = btn.closest('.folder-card');
+            currentFolderId = actionCard ? actionCard.getAttribute('data-folder-id') : null;
+            var name = '';
+            if (actionCard) {
+              var n = actionCard.querySelector('span[data-design-text-token="label-lg"]');
+              if (n) name = n.textContent.trim();
+            }
+            var inp = document.getElementById('rename-folder-input');
+            if (inp) inp.value = name;
+            var f = document.getElementById('folder-inline-rename-form');
+            if (f) f.hidden = true;
+            openPopFrame(folderActionsOverlay, folderActionsFrame, btn);
+            return;
           }
-          var inp = document.getElementById('rename-folder-input');
-          if (inp) inp.value = name;
-          var f = document.getElementById('folder-inline-rename-form');
-          if (f) f.hidden = true;
-          openPopFrame(folderActionsOverlay, folderActionsFrame, btn);
+          var card = e.target.closest('.folder-card[data-folder-id]');
+          if (card) openFolderById(card.getAttribute('data-folder-id'));
         });
-      });
+      }
+      bindFolderActionTriggers();
       if (closeFolderActionsBtn) closeFolderActionsBtn.addEventListener('click', closeFolderActions);
       if (folderActionsBackdrop) folderActionsBackdrop.addEventListener('click', closeFolderActions);
+      var openFolderActionBtn = document.getElementById('folder-action-open-btn');
+      if (openFolderActionBtn) {
+        openFolderActionBtn.addEventListener('click', function () {
+          var folderId = currentFolderId;
+          closeFolderActions();
+          openFolderById(folderId);
+        });
+      }
 
       var folderRenameBtn = document.getElementById('folder-action-rename-btn');
       var folderRenameForm = document.getElementById('folder-inline-rename-form');
@@ -1503,14 +2184,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (saveFolderRenameBtn && folderRenameForm && folderRenameInput) {
         saveFolderRenameBtn.addEventListener('click', function () {
           var next = folderRenameInput.value.trim();
-          if (next && currentFolderCard) {
-            var n = currentFolderCard.querySelector('span[data-design-text-token="label-lg"]');
+          var card = findCardByFolderId(currentFolderId);
+          if (next && card) {
+            var n = card.querySelector('span[data-design-text-token="label-lg"]');
             if (n) n.textContent = next;
           }
           verticalReveal(folderRenameForm, false);
         });
       }
 
+      // Filter dropdowns
       var typeFilterBtn = document.getElementById('type-filter-btn');
       var typeFilterMenu = document.getElementById('type-filter-menu');
       var typeFilterLabel = document.getElementById('type-filter-label');
@@ -1544,18 +2227,160 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           setFilterMenu(peopleFilterMenu, peopleFilterBtn, willOpen);
         });
       }
-      document.querySelectorAll('.type-filter-option').forEach(function (opt) {
-        opt.addEventListener('click', function () {
-          if (typeFilterLabel) typeFilterLabel.textContent = opt.getAttribute('data-type-filter');
+      function updateFilterOptionUI(selector, attr, selectedValue) {
+        document.querySelectorAll(selector).forEach(function (opt) {
+          var isSelected = opt.getAttribute(attr) === selectedValue;
+          opt.setAttribute('aria-selected', String(isSelected));
+          if (isSelected) {
+            opt.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+            opt.classList.remove('text-light-on-surface');
+          } else {
+            opt.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
+            opt.classList.add('text-light-on-surface');
+          }
+        });
+      }
+
+      function updateFolderFilterLabel() {
+        if (!typeFilterLabel) return;
+        typeFilterLabel.textContent = selectedFolderIds.size
+          ? selectedFolderIds.size + (selectedFolderIds.size === 1 ? ' Folder' : ' Folders')
+          : 'All Folders';
+      }
+
+      function renderFolderFilterBranch(folders, depth, container) {
+        (folders || []).forEach(function (folder) {
+          var isSelected = selectedFolderIds.has(folder.id);
+          var option = document.createElement('button');
+          option.type = 'button';
+          option.setAttribute('data-folder-filter-id', folder.id);
+          option.setAttribute('aria-selected', String(isSelected));
+          option.className = 'folder-filter-option shrink-0 text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg cursor-pointer flex items-center gap-gutter-sm ' +
+            (isSelected ? 'bg-light-secondary-container text-light-on-secondary-container' : 'text-light-on-surface');
+          option.style.paddingLeft = (8 + depth * 16) + 'px';
+
+          var icon = document.createElement('span');
+          icon.className = 'material-symbols-outlined text-[18px] shrink-0' + (isSelected ? '' : ' text-light-on-surface-variant');
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.setAttribute('aria-hidden', 'true');
+          icon.textContent = 'folder';
+          option.appendChild(icon);
+
+          var name = document.createElement('span');
+          name.className = 'truncate flex-1';
+          name.textContent = folder.name || '';
+          option.appendChild(name);
+          if (isSelected) {
+            var check = document.createElement('span');
+            check.className = 'material-symbols-outlined text-[18px] shrink-0';
+            check.setAttribute('aria-hidden', 'true');
+            check.textContent = 'check';
+            option.appendChild(check);
+          }
+          container.appendChild(option);
+          renderFolderFilterBranch(folder.folders, depth + 1, container);
+        });
+      }
+
+      function renderFolderFilterOptions(folders) {
+        var listEl = document.getElementById('folder-filter-options');
+        if (!listEl) return;
+        var available = {};
+        function indexAvailable(items) {
+          (items || []).forEach(function (folder) {
+            available[folder.id] = true;
+            indexAvailable(folder.folders);
+          });
+        }
+        indexAvailable(folders);
+        Array.from(selectedFolderIds).forEach(function (id) {
+          if (!available[id]) selectedFolderIds.delete(id);
+        });
+
+        listEl.textContent = '';
+        if (!folders || folders.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'font-body text-body-sm text-light-on-surface-variant px-gutter-sm py-1.5';
+          empty.textContent = 'No folders found';
+          listEl.appendChild(empty);
+        } else {
+          renderFolderFilterBranch(folders, 0, listEl);
+        }
+        updateFolderFilterLabel();
+        updateFilterOptionUI('.folder-filter-all-option', 'data-folder-filter', selectedFolderIds.size ? '' : 'All Folders');
+        applySearch();
+      }
+
+      function renderPeopleFilterOptions() {
+        var listEl = document.getElementById('people-filter-list');
+        if (!listEl) return;
+        var seen = {};
+        var people = [];
+        allFiles.forEach(function (file) {
+          var p = file && file.person ? String(file.person).trim() : '';
+          if (p && p !== 'Unknown' && !seen[p]) {
+            seen[p] = true;
+            people.push(p);
+          }
+        });
+        people.sort(function (a, b) { return a.localeCompare(b); });
+
+        if (selectedPersonFilter !== 'All People' && !seen[selectedPersonFilter]) {
+          selectedPersonFilter = 'All People';
+          if (peopleFilterLabel) peopleFilterLabel.textContent = 'All People';
+        }
+
+        listEl.textContent = '';
+        if (people.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'font-body text-body-sm text-light-on-surface-variant px-gutter-sm py-1.5';
+          empty.textContent = 'No uploaders found';
+          listEl.appendChild(empty);
+        } else {
+          people.forEach(function (name) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-person-filter', name);
+            btn.className = 'people-filter-option shrink-0 text-left px-gutter-sm py-1.5 rounded-DEFAULT hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer';
+            btn.textContent = name;
+            listEl.appendChild(btn);
+          });
+        }
+        updateFilterOptionUI('.people-filter-option', 'data-person-filter', selectedPersonFilter);
+      }
+
+      var folderFilterOptions = document.getElementById('folder-filter-options');
+      var folderFilterAllOption = document.querySelector('.folder-filter-all-option');
+      if (folderFilterOptions) {
+        folderFilterOptions.addEventListener('click', function (e) {
+          var option = e.target.closest('button[data-folder-filter-id]');
+          if (!option) return;
+          var folderId = option.getAttribute('data-folder-filter-id');
+          if (selectedFolderIds.has(folderId)) selectedFolderIds.delete(folderId);
+          else selectedFolderIds.add(folderId);
+          renderFolderFilterOptions((currentTree && currentTree.folders) || []);
+        });
+      }
+      if (folderFilterAllOption) {
+        folderFilterAllOption.addEventListener('click', function () {
+          selectedFolderIds.clear();
+          renderFolderFilterOptions((currentTree && currentTree.folders) || []);
+        });
+      }
+      if (peopleFilterMenu) {
+        peopleFilterMenu.addEventListener('click', function (e) {
+          var opt = e.target.closest('.people-filter-option');
+          if (!opt) return;
+          var value = opt.getAttribute('data-person-filter');
+          selectedPersonFilter = (selectedPersonFilter === value || value === 'All People') ? 'All People' : value;
+          if (peopleFilterLabel) peopleFilterLabel.textContent = selectedPersonFilter;
+          updateFilterOptionUI('.people-filter-option', 'data-person-filter', selectedPersonFilter);
+          applySearch();
           closeFilterMenus();
         });
-      });
-      document.querySelectorAll('.people-filter-option').forEach(function (opt) {
-        opt.addEventListener('click', function () {
-          if (peopleFilterLabel) peopleFilterLabel.textContent = opt.getAttribute('data-person-filter');
-          closeFilterMenus();
-        });
-      });
+      }
+      updateFolderFilterLabel();
+      updateFilterOptionUI('.people-filter-option', 'data-person-filter', selectedPersonFilter);
       document.addEventListener('click', function (e) {
         if (!e.target.closest('#type-filter-btn, #type-filter-menu, #people-filter-btn, #people-filter-menu')) closeFilterMenus();
       });
@@ -1570,6 +2395,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           closeUploadFrame();
         }
       });
+
+      fetchTree(false);
     })();
   </script>
 
