@@ -468,7 +468,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">drive_file_rename_outline</span>
           <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Rename</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Edit folder name in Shared Drive</span></div>
         </button>
-        <form id="folder-inline-rename-form" hidden onsubmit="return false;" class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+        <form id="folder-inline-rename-form" hidden class="mx-gutter-xs my-1 p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
           <label for="rename-folder-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New folder name</label>
           <input id="rename-folder-input" type="text" value="" class="w-full rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none">
           <div class="flex items-center justify-end gap-gutter-xs">
@@ -481,6 +481,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex-1 min-w-0"><span data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface">Download</span><span data-design-text-token="body-sm" class="block font-body text-body-sm text-light-on-surface-variant">Download folder as a ZIP archive</span></div>
         </button>
       </div>
+      <p id="folder-action-status-msg" hidden aria-live="polite" class="px-gutter-md pb-gutter-sm font-body text-body-sm text-light-on-surface-variant"></p>
       <footer class="flex items-center justify-end px-gutter-md py-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low">
         <button id="folder-action-share-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Share</span></button>
       </footer>
@@ -650,6 +651,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var uploadProgressBar = document.getElementById('upload-progress-bar');
       var uploadPercentLabel = document.getElementById('upload-percent-label');
       var newFolderStatusEl = document.getElementById('new-folder-status-msg');
+      var folderActionStatusEl = document.getElementById('folder-action-status-msg');
       var mainViewTitle = document.getElementById('main-view-title');
       var backToPreviousFrameBtn = document.getElementById('back-to-previous-frame-btn');
       var folderBreadcrumb = document.getElementById('folder-breadcrumb');
@@ -677,6 +679,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setStatusMessage(uploadStatusEl, msg, isError);
       }
       function setNewFolderStatus(msg, isError) { setStatusMessage(newFolderStatusEl, msg, isError); }
+      function setFolderActionStatus(msg, isError) { setStatusMessage(folderActionStatusEl, msg, isError); }
 
       function updateUploadSubmitState() {
         if (!confirmBtn) return;
@@ -2125,7 +2128,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var folderActionsFrame = document.getElementById('folder-actions-frame');
       var folderActionsBackdrop = document.getElementById('folder-actions-backdrop');
       var closeFolderActionsBtn = document.getElementById('close-folder-actions-btn');
+      var openFolderActionBtn = document.getElementById('folder-action-open-btn');
+      var folderRenameBtn = document.getElementById('folder-action-rename-btn');
+      var folderRenameForm = document.getElementById('folder-inline-rename-form');
+      var folderRenameInput = document.getElementById('rename-folder-input');
+      var cancelFolderRenameBtn = document.getElementById('cancel-folder-rename-btn');
+      var saveFolderRenameBtn = document.getElementById('save-folder-rename-btn');
+      var folderDownloadBtn = document.getElementById('folder-action-download-btn');
       var currentFolderId = null;
+      var activeFolderAction = false;
+      function setFolderActionBusy(busy) {
+        activeFolderAction = busy;
+        [openFolderActionBtn, folderRenameBtn, cancelFolderRenameBtn, saveFolderRenameBtn, folderDownloadBtn]
+          .forEach(function (button) {
+            if (button) button.disabled = busy;
+          });
+      }
       function folderActionsTrigger() {
         var card = findCardByFolderId(currentFolderId);
         return card ? card.querySelector('.folder-action-trigger') : null;
@@ -2150,6 +2168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (inp) inp.value = name;
             var f = document.getElementById('folder-inline-rename-form');
             if (f) f.hidden = true;
+            setFolderActionStatus('', false);
             openPopFrame(folderActionsOverlay, folderActionsFrame, btn);
             return;
           }
@@ -2160,7 +2179,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       bindFolderActionTriggers();
       if (closeFolderActionsBtn) closeFolderActionsBtn.addEventListener('click', closeFolderActions);
       if (folderActionsBackdrop) folderActionsBackdrop.addEventListener('click', closeFolderActions);
-      var openFolderActionBtn = document.getElementById('folder-action-open-btn');
       if (openFolderActionBtn) {
         openFolderActionBtn.addEventListener('click', function () {
           var folderId = currentFolderId;
@@ -2169,29 +2187,125 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      var folderRenameBtn = document.getElementById('folder-action-rename-btn');
-      var folderRenameForm = document.getElementById('folder-inline-rename-form');
-      var folderRenameInput = document.getElementById('rename-folder-input');
-      var cancelFolderRenameBtn = document.getElementById('cancel-folder-rename-btn');
-      var saveFolderRenameBtn = document.getElementById('save-folder-rename-btn');
       if (folderRenameBtn && folderRenameForm) {
         folderRenameBtn.addEventListener('click', function () {
+          setFolderActionStatus('', false);
           var willOpen = folderRenameForm.hidden;
           verticalReveal(folderRenameForm, willOpen, function () { if (willOpen && folderRenameInput) { folderRenameInput.focus(); folderRenameInput.select(); } });
         });
       }
-      if (cancelFolderRenameBtn && folderRenameForm) cancelFolderRenameBtn.addEventListener('click', function () { verticalReveal(folderRenameForm, false); });
-      if (saveFolderRenameBtn && folderRenameForm && folderRenameInput) {
-        saveFolderRenameBtn.addEventListener('click', function () {
-          var next = folderRenameInput.value.trim();
-          var card = findCardByFolderId(currentFolderId);
-          if (next && card) {
-            var n = card.querySelector('span[data-design-text-token="label-lg"]');
-            if (n) n.textContent = next;
-          }
+      if (cancelFolderRenameBtn && folderRenameForm) {
+        cancelFolderRenameBtn.addEventListener('click', function () {
+          setFolderActionStatus('', false);
           verticalReveal(folderRenameForm, false);
         });
       }
+
+      function handleFolderRename() {
+        if (activeFolderAction) return;
+        var nextName = folderRenameInput ? folderRenameInput.value.trim() : '';
+        if (!nextName) {
+          setFolderActionStatus('Please enter a folder name.', true);
+          if (folderRenameInput) folderRenameInput.focus();
+          return;
+        }
+        if (!currentFolderId) {
+          setFolderActionStatus('Select a folder to rename.', true);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          setFolderActionStatus('Google Apps Script backend is unavailable.', true);
+          return;
+        }
+
+        var folderId = currentFolderId;
+        setFolderActionBusy(true);
+        setFolderActionStatus('Renaming folder...', false);
+        google.script.run
+          .withSuccessHandler(function (updatedFolder) {
+            setFolderActionBusy(false);
+            setFolderActionStatus('', false);
+            var folder = findFolderNodeById(currentTree, folderId);
+            if (folder && updatedFolder && updatedFolder.name) {
+              folder.name = updatedFolder.name;
+              renderCurrentView();
+            }
+            if (folderRenameForm) folderRenameForm.hidden = true;
+            closeFolderActions();
+            fetchTree(true, function (refreshError) {
+              if (refreshError) {
+                showLoadError('Folder was renamed in Drive, but the DMS view could not be refreshed: ' +
+                  (refreshError.message || String(refreshError)));
+              }
+            });
+          })
+          .withFailureHandler(function (err) {
+            setFolderActionBusy(false);
+            setFolderActionStatus('Could not rename folder: ' + (err && err.message ? err.message : String(err)), true);
+          })
+          .renameFolder(folderId, nextName);
+      }
+
+      if (folderRenameForm) {
+        folderRenameForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          handleFolderRename();
+        });
+      }
+
+      function handleFolderDownload() {
+        if (activeFolderAction) return;
+        if (!currentFolderId) {
+          setFolderActionStatus('Select a folder to download.', true);
+          return;
+        }
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          setFolderActionStatus('Google Apps Script backend is unavailable.', true);
+          return;
+        }
+
+        var folderId = currentFolderId;
+        setFolderActionBusy(true);
+        setFolderActionStatus('Preparing ZIP download...', false);
+        google.script.run
+          .withSuccessHandler(function (result) {
+            if (!result || !result.base64) {
+              setFolderActionBusy(false);
+              setFolderActionStatus('The server returned an empty ZIP file.', true);
+              return;
+            }
+            try {
+              var binary = window.atob(result.base64);
+              var bytes = new Uint8Array(binary.length);
+              for (var i = 0; i < binary.length; i += 1) {
+                bytes[i] = binary.charCodeAt(i);
+              }
+              var zipBlob = new Blob([bytes], { type: 'application/zip' });
+              var downloadUrl = URL.createObjectURL(zipBlob);
+              var link = document.createElement('a');
+              link.href = downloadUrl;
+              link.download = result.name || 'folder.zip';
+              document.body.appendChild(link);
+              link.click();
+              link.remove();
+              window.setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 60000);
+            } catch (err) {
+              setFolderActionBusy(false);
+              setFolderActionStatus('Could not start ZIP download: ' +
+                (err && err.message ? err.message : String(err)), true);
+              return;
+            }
+            setFolderActionBusy(false);
+            setFolderActionStatus('ZIP download started.', false);
+            closeFolderActions();
+          })
+          .withFailureHandler(function (err) {
+            setFolderActionBusy(false);
+            setFolderActionStatus('Could not download folder: ' + (err && err.message ? err.message : String(err)), true);
+          })
+          .downloadFolderZip(folderId);
+      }
+      if (folderDownloadBtn) folderDownloadBtn.addEventListener('click', handleFolderDownload);
 
       // Filter dropdowns
       var typeFilterBtn = document.getElementById('type-filter-btn');

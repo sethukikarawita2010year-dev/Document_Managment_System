@@ -217,6 +217,118 @@ function createFolder(name, parentId) {
   return { id: created.id, name: created.name, parentId: targetId };
 }
 
+function renameFolder(folderId, name) {
+  const id = String(folderId || '').trim();
+  const cleanName = String(name || '').trim();
+  if (!id) throw new Error('Folder ID is required');
+  if (!cleanName) throw new Error('Folder name is required');
+  if (id === ROOT_ID) throw new Error('The shared drive root cannot be renamed');
+  if (!folderExistsInRoot_(id)) throw new Error('Folder not found or not allowed');
+
+  const updated = Drive.Files.update(
+    { name: cleanName },
+    id,
+    null,
+    { fields: 'id, name, parents', supportsAllDrives: true }
+  );
+  return { id: updated.id, name: updated.name, parents: updated.parents || [] };
+}
+
+function downloadDriveBlob_(url, fileName) {
+  const response = UrlFetchApp.fetch(url, {
+    method: 'get',
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+    muteHttpExceptions: true
+  });
+  const status = response.getResponseCode();
+  if (status < 200 || status >= 300) {
+    throw new Error('Could not download "' + fileName + '": ' + response.getContentText());
+  }
+  return response.getBlob();
+}
+
+function exportFolderFile_(file) {
+  const exportTypes = {
+    'application/vnd.google-apps.document': {
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      extension: '.docx'
+    },
+    'application/vnd.google-apps.spreadsheet': {
+      mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      extension: '.xlsx'
+    },
+    'application/vnd.google-apps.presentation': {
+      mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      extension: '.pptx'
+    },
+    'application/vnd.google-apps.drawing': {
+      mimeType: 'image/png',
+      extension: '.png'
+    }
+  };
+  const mimeType = file.mimeType || '';
+  const exportType = exportTypes[mimeType];
+  if (exportType) {
+    return {
+      blob: downloadDriveBlob_(
+        'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(file.id) +
+          '/export?mimeType=' + encodeURIComponent(exportType.mimeType),
+        file.name
+      ),
+      name: file.name + exportType.extension
+    };
+  }
+  if (mimeType.indexOf('application/vnd.google-apps.') === 0) {
+    throw new Error('Cannot include this Google file in the ZIP: ' + file.name);
+  }
+  return {
+    blob: downloadDriveBlob_(
+      'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(file.id) +
+        '?alt=media&supportsAllDrives=true',
+      file.name
+    ),
+    name: file.name
+  };
+}
+
+function collectFolderBlobs_(folderId, folderPath, blobs) {
+  let hasContent = false;
+  listChildren_(folderId).forEach(function (item) {
+    if (item.mimeType === 'application/vnd.google-apps.folder') {
+      collectFolderBlobs_(item.id, folderPath + item.name + '/', blobs);
+    } else {
+      const exported = exportFolderFile_(item);
+      exported.blob.setName(folderPath + exported.name);
+      blobs.push(exported.blob);
+    }
+    hasContent = true;
+  });
+  if (!hasContent) {
+    blobs.push(Utilities.newBlob('', 'application/octet-stream', folderPath));
+  }
+  return true;
+}
+
+function downloadFolderZip(folderId) {
+  const id = String(folderId || '').trim();
+  if (!id || !folderExistsInRoot_(id)) throw new Error('Folder not found or not allowed');
+  const folder = Drive.Files.get(id, {
+    fields: 'id, name, mimeType, trashed',
+    supportsAllDrives: true
+  });
+  if (!folder || folder.trashed || folder.mimeType !== 'application/vnd.google-apps.folder') {
+    throw new Error('Folder not found or not allowed');
+  }
+  const folderName = folder.name;
+  const blobs = [];
+  collectFolderBlobs_(id, folderName + '/', blobs);
+  const zip = Utilities.zip(blobs, folderName + '.zip');
+  return {
+    name: folderName + '.zip',
+    base64: Utilities.base64Encode(zip.getBytes())
+  };
+}
+
 // Start a resumable upload (works for large videos)
 function startUpload(name, mime, folderId) {
   const targetId = String(folderId || '').trim();
